@@ -1,0 +1,72 @@
+***> Edit anything. Each command re-runs as you type.
+***> Put the cursor on a reduce to see every rewrite step.
+
+obj PEANO is
+  sort Nat .
+  op 0 : -> Nat .
+  op s_ : Nat -> Nat [prec 1] .
+  op _+_ : Nat Nat -> Nat [prec 3] .
+  op _*_ : Nat Nat -> Nat [prec 2] .
+  vars M N : Nat .
+  eq M + 0 = M .
+  eq M + s N = s(M + N) .
+  eq M * 0 = 0 .
+  eq M * s N = M * N + M .
+endo
+
+reduce s s 0 + s 0 .
+reduce s s 0 * s s s 0 .
+
+*** Proof score: l + (m + n) = (l + m) + n, by induction on n
+open PEANO .
+ops l m n : -> Nat .
+***> base case
+reduce l + (m + 0) == (l + m) + 0 .
+***> induction step
+eq l + (m + n) = (l + m) + n .
+reduce l + (m + s n) == (l + m) + s n .
+close
+
+*** A parameterized module, and a theory saying what it needs
+th FN is
+  sort S .
+  op f : S -> S .
+endth
+
+obj TWICE[F :: FN] is
+  op twice : S -> S .
+  var X : S .
+  eq twice(X) = f(f(X)) .
+endo
+
+obj SQUARE is
+  protecting INT .
+  op sq_ : Int -> Int .
+  var N : Int .
+  eq sq N = N * N .
+endo
+
+reduce in TWICE[(sq_).SQUARE] : twice(3) .
+
+*** Rewriting modulo associativity and commutativity
+obj PROP is
+  sort Prop .
+  protecting TRUTH + QID .
+  subsorts Id Bool < Prop .
+  op _and_ : Prop Prop -> Prop [assoc comm prec 2] .
+  op _xor_ : Prop Prop -> Prop [assoc comm prec 3] .
+  op not_ : Prop -> Prop [prec 1] .
+  op _implies_ : Prop Prop -> Prop [prec 9] .
+  vars p q r : Prop .
+  eq p and false = false .
+  eq p and true = p .
+  eq p and p = p .
+  eq p xor false = p .
+  eq p xor p = false .
+  eq p and (q xor r) = (p and q) xor (p and r) .
+  eq not p = p xor true .
+  eq p implies q = (p and q) xor p xor true .
+endo
+
+reduce 'a implies ('b implies 'a) .
+reduce ('a implies 'b) xor (not 'b implies not 'a) .

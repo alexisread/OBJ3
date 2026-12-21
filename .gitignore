@@ -9,3 +9,9 @@ source/obj3/**/*.h
 source/obj3/**/*.data
 lean/.lake/
 lean/tests/out/
+
+# Live editor build
+web/.work/
+web/dist/
+web/editor/node_modules/
+/out/

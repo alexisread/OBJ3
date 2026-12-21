@@ -28,6 +28,7 @@ Options:
 | `Obj3/Core` | terms, order-sorted signatures, matching modulo A/AC, rewriting with OBJ3's strategies and identity completion |
 | `Obj3/Front` | lexer, mixfix parser (all-parses algorithm of the Lisp code), printer, built-ins, modules, parameterized modules, views, renaming, top-level commands |
 | `Obj3/Cert` | certificate logic and checker with its soundness proof (`Logic.lean`), and the export from engine steps (`Export.lean`) |
+| `Obj3/Web.lean` | entry points for the browser editor in `../web` |
 | `tests` | regression harness against the Lisp transcripts, certificate run, a small certificate example |
 
 ## Regression against the Lisp system
@@ -41,10 +42,10 @@ separately.
 
 Current state (374 reductions in the Lisp transcripts):
 
-* 220 agree: 130 with the same rewrite count, 81 with another count,
+* 225 agree: 131 with the same rewrite count, 85 with another count,
   9 equal up to the order of AC arguments
-* 10 differ
-* 144 are missing, mostly in `tp.obj` (needs `apply`/`start`), `iobj.obj`,
+* 7 differ
+* 142 are missing, mostly in `tp.obj` (needs `apply`/`start`), `iobj.obj`,
   `large/cat.obj` and `large/unify.obj` (module-expression features not
   yet handled)
 

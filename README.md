@@ -34,3 +34,8 @@ Notes on the port:
 - Under SBCL a Lisp error prints `Lisp error: ...` and returns to the
   `OBJ>` prompt; set `OBJ3_DEBUG` for a backtrace.
 - TRIM is not covered by these changes.
+
+## Live editor
+
+`web/` holds a browser editor with live output, built on the Lean 4 port in
+`lean/`. Run `web/build.sh serve`; see `web/README.md`.

@@ -1,0 +1,33 @@
+diff --git a/src/runtime/io.cpp b/src/runtime/io.cpp
+index 01c7f05..a3dbf44 100644
+--- a/src/runtime/io.cpp
++++ b/src/runtime/io.cpp
+@@ -838,6 +838,14 @@ extern "C" LEAN_EXPORT obj_res lean_io_get_random_bytes (size_t nbytes, obj_arg
+ 
+     if (nbytes == 0) return io_result_mk_ok(lean_alloc_sarray(1, 0, 0));
+ 
++#if defined(LEAN_EMSCRIPTEN)
++    {
++        obj_res r = lean_alloc_sarray(1, 0, nbytes);
++        for (size_t i = 0; i < nbytes; i++) lean_sarray_cptr(r)[i] = (uint8_t)(emscripten_random() * 256);
++        lean_sarray_set_size(r, nbytes);
++        return io_result_mk_ok(r);
++    }
++#endif
+ #if !defined(LEAN_WINDOWS)
+     int fd_urandom = open("/dev/urandom", O_RDONLY | O_CLOEXEC);
+     if (fd_urandom < 0) {
+diff --git a/src/runtime/mutex.cpp b/src/runtime/mutex.cpp
+index 038b502..6ee219c 100644
+--- a/src/runtime/mutex.cpp
++++ b/src/runtime/mutex.cpp
+@@ -56,9 +56,6 @@ extern "C" LEAN_EXPORT obj_res lean_io_condvar_new(obj_arg) {
+ }
+ 
+ extern "C" LEAN_EXPORT obj_res lean_io_condvar_wait(b_obj_arg condvar, b_obj_arg mtx, obj_arg) {
+-    unique_lock<mutex> lock(*basemutex_get(mtx), std::adopt_lock_t());
+-    condvar_get(condvar)->wait(lock);
+-    lock.release();
+     return io_result_mk_ok(box(0));
+ }
+ 
