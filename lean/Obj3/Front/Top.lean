@@ -5,6 +5,7 @@
 -/
 import Obj3.Front.Module
 import Obj3.Front.Lexer
+import Obj3.Front.J
 
 namespace Obj3
 
@@ -13,6 +14,11 @@ structure Input where
   toks : Array Token
   pos : Nat := 0
   file : String := ""
+  /-- start of the command or module item being processed -/
+  itemStart : Nat := 0
+  /-- for text that is not the main document (an included file, the body of
+      a parameterized module): the range of the command that led here -/
+  origin : Option (Nat × Nat) := none
   deriving Inhabited
 
 /-- A module parameter `X :: TH`, bound when the module is instantiated. -/
@@ -43,6 +49,15 @@ structure ViewDef where
   opMap : List (List String × List String)
   deriving Inhabited
 
+/-- A pending `apply` of a conditional rule: the focus is on the condition
+    until it reduces to true or false. -/
+structure Pending where
+  whole : Term
+  rebuild : Term → Term
+  replacement : Term
+  rule : String
+  deriving Inhabited
+
 structure TopState where
   env : Env := {}
   input : Input := default
@@ -63,16 +78,54 @@ structure TopState where
   results : Array String := #[]
   aborted : Bool := false
   lastTerm : Option (Term × String) := none
+  /-- the term under study in a proof score (`start` / `apply`) -/
+  focus : Option Term := none
+  pending : List Pending := []
+  reduceConds : Bool := false
+  showRetracts : Bool := false
+  /-- web front end: collect structured events instead of printing -/
+  web : Bool := false
+  events : Array Event := #[]
+  /-- files for `in` when there is no file system -/
+  vfs : Std.HashMap String String := {}
   deriving Inhabited
 
 abbrev TopM := StateT TopState IO
 
+def TopState.range (s : TopState) : Nat × Nat :=
+  match s.input.origin with
+  | some r => r
+  | none =>
+    let stop := if s.input.pos == 0 then s.input.itemStart else
+      ((s.input.toks[s.input.pos - 1]?).map (·.stopPos.byteIdx)).getD s.input.itemStart
+    (s.input.itemStart, max stop s.input.itemStart)
+
+/-- Record an event for the web front end. -/
+def emit (kind : String) (data : List (String × J)) : TopM Unit := do
+  let s ← get
+  if s.web && !s.quiet then
+    let (a, b) := s.range
+    set { s with events := s.events.push { kind, start := a, stop := b, data } }
+
+/-- Transcript text (terminal only). -/
 def out (s : String) : TopM Unit := do
-  if !(← get).quiet then
+  if !(← get).quiet && !(← get).web then
     IO.println s
     (← IO.getStdout).flush
 
-def warn (s : String) : TopM Unit := out s
+/-- Text shown both in the terminal and in the web front end. -/
+def say (kind : String) (s : String) : TopM Unit := do
+  out s
+  emit kind [("text", .s s)]
+
+def warn (s : String) : TopM Unit := do
+  if s.startsWith "Error: " then out s; emit "error" [("text", .s (s.drop 7))]
+  else if s.startsWith "Warning: " then out s; emit "warning" [("text", .s (s.drop 9))]
+  else say "error" s
+
+/-- Mark the start of a command or module item, for event positions. -/
+def beginItem (tok : Token) : TopM Unit :=
+  modify fun s => { s with input := { s.input with itemStart := tok.startPos.byteIdx } }
 
 /-! ## Token reading -/
 
@@ -281,8 +334,28 @@ def addRuleToModule (m : Module) (r0 : Rule) : TopM Module := do
     return { m with rules := m.rules.push r,
                     ruleIdx := m.ruleIdx.insert k ((m.ruleIdx.getD k #[]).push idx) }
   | _ =>
-    warn "Warning: rule with a variable as left side ignored"
-    return m
+    -- never used for rewriting, but `apply` can still use it
+    return { m with rules := m.rules.push r }
+
+/-- Tokens that no operator, variable or constant of the module knows. -/
+def unknownTokens (m : Module) (toks : Array String) (extra : List (String × SortId) := []) :
+    TopM (List String) := do
+  let env := (← get).env
+  let p : PCtx := { ctx := { env, mod := m }, toks, vars := m.vars }
+  let mut known : Std.HashSet String := {}
+  for o in m.ops do
+    for f in env.ops[o]!.form do
+      if let .tok t := f then known := known.insert t
+  let bad := toks.toList.filter fun t =>
+    !(known.contains t || t == "(" || t == ")" || t == "," || t == "." || t.startsWith "." ||
+      m.vars.contains t || extra.any (·.1 == t) || !(p.builtinConsts t).isEmpty)
+  return bad.eraseDups
+
+def noParse (m : Module) (what : String) (toks : Array String) : TopM Unit := do
+  let bad ← unknownTokens m toks
+  let hint := if bad.isEmpty then "" else
+    (if bad.length == 1 then "\nunknown symbol: " else "\nunknown symbols: ") ++ " ".intercalate bad
+  warn s!"Error: no parse for {what}: {tokStr toks}{hint}"
 
 /-- Parse the two sides of an equation, choosing a compatible pair
     (`parser$find_rule_pair`). -/
@@ -292,11 +365,11 @@ def parseEquation (m : Module) (lhsT rhsT : Array String) (condT : Option (Array
   let c : Ctx := { env, mod := m }
   let lhss ← parseTerm m lhsT
   if lhss.isEmpty then
-    warn s!"Error: no parse for equation (ignored):\n{tokStr lhsT} = {tokStr rhsT}"
+    noParse m "the left side of this equation" lhsT
     return none
   let rhss ← parseTerm m rhsT
   if rhss.isEmpty then
-    warn s!"Error: no parse for equation (ignored):\n{tokStr lhsT} = {tokStr rhsT}"
+    noParse m "the right side of this equation" rhsT
     return none
   -- choose
   let mut choice : Option (PT × PT) := none
@@ -322,8 +395,8 @@ def parseEquation (m : Module) (lhsT rhsT : Array String) (condT : Option (Array
       let bool := findSortIn env m "Bool"
       let cs ← parseTerm m ct bool
       if cs.isEmpty then
-        warn s!"Error: no parse for condition: {tokStr ct}"
-        pure none
+        noParse m "the condition" ct
+        return none
       else some <$> convertWithRetracts m cs[0]!.term
   return some (lhs, rhs, cond)
 
@@ -473,9 +546,11 @@ def addTheoryRules (m : Module) (o : OpId) : TopM Module := do
   let info := env.ops[o]!
   let c : Ctx := { env, mod := m }
   let mut m := m
+  -- finalizing a module twice (an open module) must not repeat rules
+  if m.rules.any (fun r => (r.kind == "ident" || r.kind == "idem") && r.lhs.head? == some o) then return m
   if info.idem && info.arity.size == 2 then
     let v := Term.var "U_idem" info.arity[0]!
-    m ← addRuleToModule m { lhs := .app o #[v, v] info.coarity false, rhs := .term v, kind := "idem" }
+    m ← addRuleToModule m { lhs := .app o #[v, v] info.coarity false, rhs := .term v, kind := "idem", origin := m.name }
   if let some id := info.idElem then
     if info.arity.size == 2 then
       let s1 := info.arity[0]!
@@ -484,10 +559,10 @@ def addTheoryRules (m : Module) (o : OpId) : TopM Module := do
       if c.le id.sort s1 then
         flag := true
         let v := Term.var "X_id" s2
-        m ← addRuleToModule m { lhs := .app o #[id, v] info.coarity false, rhs := .term v, kind := "ident" }
+        m ← addRuleToModule m { lhs := .app o #[id, v] info.coarity false, rhs := .term v, kind := "ident", origin := m.name }
       if !(flag && info.comm) && c.le id.sort s2 then
         let v := Term.var "Y_id" s1
-        m ← addRuleToModule m { lhs := .app o #[v, id] info.coarity false, rhs := .term v, kind := "ident" }
+        m ← addRuleToModule m { lhs := .app o #[v, id] info.coarity false, rhs := .term v, kind := "ident", origin := m.name }
   return m
 
 /-- Simplify identities away: `op(id, t) = t` (`term$normalize_for_identity`). -/
@@ -566,7 +641,7 @@ def idCompletions (c : Ctx) (r : Rule) : Array Rule × Rule := Id.run do
       -- subsumed by the original rule?
       if (firstMatch c r.lhs lhs).isSome then continue
       if good.any (fun g => (firstMatch c g.lhs lhs).isSome) then continue
-      good := good.push { r with lhs, rhs := rhs', cond, label := r.label.map (· ++ "-compl"), uid := 0 }
+      good := good.push { r with lhs, rhs := rhs', cond, label := r.label.map (· ++ "-compl"), uid := 0, kind := "compl" }
   return (good, { r with idCond := bad })
 
 /-! ## Module construction -/
@@ -639,7 +714,8 @@ def finalizeModule (m : Module) : TopM Module := do
     let (extra, r') := idCompletions c r
     m2 ← addRuleToModule m2 r'
     for e in extra do
-      m2 ← addRuleToModule m2 e
+      if !rules.any (fun q => q.lhs == e.lhs && q.kind == e.kind) then
+        m2 ← addRuleToModule m2 e
   return m2.refresh (← get).env
 
 end Obj3

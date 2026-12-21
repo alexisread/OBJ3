@@ -44,7 +44,7 @@ partial def printTerm (c : Ctx) (t : Term) (prec : Nat := 127) : String :=
   | .lit l _ => showLit l
   | .app o args _ _ =>
     let info := c.op o
-    if info.retract.isSome then printTerm c args[0]! 127
+    if info.retract.isSome && !c.showRetracts then printTerm c args[0]! 127
     else if info.isStandard then
       let nm := joinStd info.name
       if args.isEmpty then nm
@@ -106,5 +106,16 @@ where
         s := s ++ tk
     if parens then s := s ++ ")"
     return s
+
+/-- An equation as it would be written in a module. -/
+def printRule (c : Ctx) (r : Rule) : String :=
+  let lbl := match r.label with | some l => s!"[{l}] " | none => ""
+  let l := printTerm c r.lhs
+  let kw := if r.cond.isSome then "cq" else "eq"
+  match r.rhs with
+  | .builtin _ => s!"{lbl}bq {l} = (built in)"
+  | .term t =>
+    let cd := match r.cond with | some cd => " if " ++ printTerm c cd | none => ""
+    s!"{lbl}{kw} {l} = {printTerm c t}{cd}"
 
 end Obj3

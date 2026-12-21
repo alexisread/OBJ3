@@ -52,6 +52,9 @@ structure RState where
   rewrites : Nat := 0
   limit : Nat := 5000000
   record : Bool := false
+  /-- stop recording (but keep rewriting) after this many steps -/
+  recordMax : Nat := 20000
+  overflow : Bool := false
   steps : Array Step := #[]
   conds : Array CondRec := #[]
   pendingConds : Array Nat := #[]
@@ -181,6 +184,7 @@ partial def countStep (ri : Nat) (σ : Subst) (redex contractum : Term) (bi : Bo
     (node : Term) (before after : Array Term := #[]) : RM Unit := do
   let s ← get
   if s.rewrites ≥ s.limit then throw "rewrite limit exceeded"
+  let s := if s.record && s.steps.size ≥ s.recordMax then { s with record := false, overflow := true } else s
   set { s with rewrites := s.rewrites + 1,
                steps := if s.record then
                  s.steps.push { rule := ri, subst := σ, redex, contractum,

@@ -215,6 +215,8 @@ structure Env where
 structure Ctx where
   env : Env
   mod : Module
+  /-- print retracts instead of hiding them -/
+  showRetracts : Bool := false
   deriving Inhabited
 
 namespace Ctx
