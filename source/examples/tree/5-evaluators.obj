@@ -1,0 +1,66 @@
+***> Lesson 5. A program that runs programs
+*** Chapter 6. Which part of a tree should compute first? OBJ
+*** makes the choice visible: it is the strat attribute of
+*** application.
+in calculus
+
+*** ω ω is Jay's loop: it reduces to itself for ever. (1 0 2
+*** 0) means: work on the function, try the rules, and only
+*** then the argument.
+obj LAZY-TREE is
+  sorts Leaf Stem Fork Program Tree .
+  subsorts Leaf Stem Fork < Program < Tree .
+  op △ : -> Leaf .
+  op __ : Leaf Program -> Stem [gather (E e) strat (1 0 2 0)] .
+  op __ : Stem Program -> Fork [gather (E e) strat (1 0 2 0)] .
+  op __ : Tree Tree -> Tree [gather (E e) strat (1 0 2 0)] .
+  vars w x y z : Tree .
+  eq △ △ y z = y .
+  eq △ (△ x) y z = y z (x z) .
+  eq △ (△ w x) y z = z w x .
+  ops K I ω : -> Program .
+  eq K = △ △ .
+  eq I = △ (△ △) (△ △) .
+  eq ω = △ (△ I) I .
+endo
+***> K throws ω ω away before it can start
+reduce K △ (ω ω) .
+*** Without the strat, as in lessons 1 to 4, that line never
+*** ends. Try it: delete the three strat attributes, then
+*** press Stop.
+
+*** Now the same choice made INSIDE the calculus. bf evaluates
+*** M N by finishing the branches first. It is a tree like any
+*** other.
+obj EVALUATOR is
+  protecting INTENSIONAL .
+  op triage : Tree Tree Tree -> Tree .
+  ops onFork Db : Tree -> Tree .
+  ops isFork2 eager bfLeaf bfStem bfFork : -> Program .
+  op bf : -> Program [memo] .
+  vars x g0 g1 g2 : Tree .
+  *** section 5.7: a different function for a leaf, a stem, a fork
+  eq triage(g0,g1,g2) = λ 'z0 => isStem 'z0
+       (△ ('z0 △) △ (λ 'y0 => K (g1 'y0))) (△ 'z0 g0 g2) .
+  eq isFork2 = λ 'z => △ 'z (K K) (K (K △)) .
+  eq onFork(x) = λ 't => △ (isFork2 't) (△ 't △ x) (K (K (K 't))) .
+  *** eager 'z 'f finishes 'z before handing it to 'f
+  eq eager = λ 'z => λ 'f => △ 'z I (K KI) I 'f 'z .
+  eq Db(x) = d(d(K x) I) (K D) .
+  *** section 6.4: one case for each of the three rules
+  eq bfLeaf = λ 'y => K (K 'y) .
+  eq bfStem = λ 'x => λ 'y =>
+       d(d(K (K eager)) Db('x)) (d(d(K) Db('y)) (K D)) .
+  eq bfFork = λ 'w => λ 'x =>
+       K (d(d(K) (d(d(K 'w)) (K D))) (K d(K 'x))) .
+  eq bf = Y2(onFork(triage(bfLeaf,bfStem,bfFork))) .
+endo
+
+***> bf f x gives the same answer as f x
+reduce bf I △ .
+reduce bf (bf K △) K .
+reduce val(bf (bf plus num(2)) num(3)) .
+***> bf is a finished program, so size can measure it
+reduce val(size bf) .
+***> And bf can run bf, while it is running I
+reduce bf (bf bf I) △ .

@@ -1,0 +1,118 @@
+*** Shared by lessons 2 to 5. After Barry Jay, "Reflective
+*** Programs in Tree Calculus", chapters 3 to 5.
+
+obj TREE is
+  sorts Leaf Stem Fork Program Tree .
+  subsorts Leaf Stem Fork < Program < Tree .
+  op △ : -> Leaf .
+  op __ : Leaf Program -> Stem [gather (E e)] .
+  op __ : Stem Program -> Fork [gather (E e)] .
+  op __ : Tree Tree -> Tree [gather (E e)] .
+  vars w x y z : Tree .
+  [K] eq △ △ y z = y .
+  [S] eq △ (△ x) y z = y z (x z) .
+  [F] eq △ (△ w x) y z = z w x .
+endo
+
+*** Section 3.3. KI is K I already evaluated.
+obj COMBINATORS is
+  protecting TREE .
+  ops K I KI D S : -> Program .
+  op d : Tree -> Tree .
+  op d : Program -> Program .
+  var x : Tree .
+  eq K = △ △ .
+  eq I = △ (△ △) (△ △) .
+  eq KI = △ △ (△ (△ △) (△ △)) .
+  eq d(x) = △ (△ x) .
+  eq D = △ (△ △) (△ △ △) .
+  eq S = d(K D) (d(K) (K D)) .
+endo
+
+*** Section 3.7. The number n is K applied n times to a leaf.
+*** num and val are not trees: they translate from and to
+*** OBJ's NAT.
+obj NUMERALS is
+  protecting COMBINATORS + NAT .
+  op num : Nat -> Program .
+  op val : Tree -> Nat .
+  var P : NzNat .
+  var t : Tree .
+  eq num(0) = △ .
+  eq num(P) = △ △ num(p P) .
+  eq val(△) = 0 .
+  eq val(△ △ t) = s val(t) .
+endo
+
+*** Section 3.8. query(a,b,c) answers a, b or c for leaf,
+*** stem, fork.
+obj QUERIES is
+  protecting COMBINATORS .
+  op query : Tree Tree Tree -> Tree .
+  ops isLeaf isStem isFork : -> Program .
+  vars i0 i1 i2 : Tree .
+  eq query(i0,i1,i2) = d(K i1) (d(K KI) (d(K (K (K (K (K i2)))))
+                       (d(K (K (K i0))) △))) .
+  eq isLeaf = query(K,KI,KI) .
+  eq isStem = query(KI,K,KI) .
+  eq isFork = query(KI,KI,K) .
+endo
+
+*** Section 4.2. λ is not part of the calculus: these
+*** equations remove it. Variables are quoted names such as
+*** 'x.
+obj ABSTRACTION is
+  protecting COMBINATORS + QID .
+  subsort Id < Tree .
+  op _occurs-in_ : Id Tree -> Bool .
+  op λ_=>_ : Id Tree -> Tree [prec 60] .
+  vars X Y : Id .
+  vars M N : Tree .
+  eq X occurs-in △ = false .
+  eq X occurs-in Y = X == Y .
+  eq X occurs-in (M N) = X occurs-in M or X occurs-in N .
+  eq λ X => X = I .
+  cq λ X => M = K M if X occurs-in M =/= true .
+  cq λ X => (M X) = M if X occurs-in M =/= true .
+  cq λ X => (M N) = d(λ X => N) (λ X => M)
+     if X occurs-in (M N) and (N =/= X or X occurs-in M == true) .
+endo
+
+*** Sections 4.4 to 4.6. Recursion that waits for its
+*** argument.
+obj RECURSION is
+  protecting ABSTRACTION + NUMERALS .
+  op wait : Tree Tree -> Tree .
+  ops wait1 swap Y2 : Tree -> Tree .
+  op self-apply : -> Program .
+  op plus : -> Program [memo] .
+  vars f x y : Tree .
+  eq wait(x,y) = d(I) (d(K y) (K x)) .
+  eq wait1(x) = d(d(K (K x)) (d(d(K) (K △)) (K △))) (K d(△ K K)) .
+  eq self-apply = d(I) I .
+  eq swap(f) = d(K f) (d(d(K) (K △)) (K △)) .
+  eq Y2(f) = wait(self-apply, d(wait1(self-apply)) (K swap(f))) .
+  eq plus = Y2(λ 'm => λ 'p => △ 'm I
+              (K (λ 'x => λ 'n => K ('p 'x 'n)))) .
+endo
+
+*** Sections 5.2 to 5.4. Programs that look inside programs.
+obj INTENSIONAL is
+  protecting RECURSION + QUERIES .
+  ops size equal : -> Program [memo] .
+  op tag : Tree Tree -> Tree .
+  ops getTag untag : -> Program .
+  vars t f : Tree .
+  eq size = Y2(λ 'x => isStem 'x
+     (λ 's => △ ('x △) △ (λ 'y => K (K ('s 'y))))
+     (λ 's => △ 'x (K △) (λ 'y => λ 'z => K (plus ('s 'y) ('s 'z))))) .
+  eq equal = Y2(λ 'x => isStem 'x
+     (λ 'e => λ 'y => isStem 'y
+        ('e (△ ('x △) △ K) (△ ('y △) △ K)) KI)
+     (△ 'x (λ 'e => λ 'y => isLeaf 'y)
+        (λ 'v => λ 'w => λ 'e => λ 'y => isFork 'y
+           (△ 'y △ (λ 'a => λ 'b => 'e 'v 'a ('e 'w 'b) KI)) KI))) .
+  eq tag(t,f) = d(t) (d(f) (K K)) .
+  eq getTag = λ 'p => △ (△ 'p △ K △) △ K .
+  eq untag = λ 'p => △ (△ (△ 'p △ KI) △ K △) △ K .
+endo

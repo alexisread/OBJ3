@@ -90,7 +90,12 @@ where
           let sameAssoc := info.assoc && (match tm with
             | .app o' _ _ _ => c.sameOp o o'
             | _ => false)
-          s := s ++ printTerm c tm (if sameAssoc then 127 else p)
+          let sameSide := c.tidy && p == info.prec && (match tm with
+            | .app o' _ _ _ => c.sameOp o o'
+            | _ => false) && info.form.any (fun f => match f with
+              | .arg q _ => q < info.prec
+              | _ => false)
+          s := s ++ printTerm c tm (if sameAssoc || sameSide then 127 else p)
         | .inr rest =>
           if rest.size == 1 then
             let tm := rest[0]!
@@ -106,6 +111,20 @@ where
         s := s ++ tk
     if parens then s := s ++ ")"
     return s
+
+/-- A shorter version of a term for the list of rewrite steps: the value of
+    a `memo` constant is shown by its name, and anything nested more than
+    `depth` levels deep as `…`. -/
+partial def abridge (names : List (Term × String)) (depth : Nat) (t : Term) : Term :=
+  match t with
+  | .app o args s nf =>
+    match names.find? (fun p => Term.samePtr p.1 t) with
+    | some (_, n) => .var n s
+    | none =>
+      if args.isEmpty then t
+      else if depth == 0 then .var "…" s
+      else .app o (args.map (abridge names (depth - 1))) s nf
+  | t => t
 
 /-- An equation as it would be written in a module. -/
 def printRule (c : Ctx) (r : Rule) : String :=

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OBJ3 live editor</title>
+<meta name="claude:search" content="A live code editor for the OBJ3 algebraic specification language. You write modules, equations and reduce commands on the left; results, rewrite steps, errors and checked certificates appear beside the code as you type, like the Lean infoview. Includes five lessons on Tree Calculus with drawn trees. Runs a Lean 4 OBJ3 interpreter in WebAssembly, with the OBJ3 example library included. Dark blue bar, white panes, magenta results. Also: OBJ playground, term rewriting REPL.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Mono:wght@400;500;700&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bar:light-dark(#0b1f4b,#0b1f4b);--bg:light-dark(#fff,#070f26);--side:light-dark(#f1f4fb,#0c1836);--ink:light-dark(#0b1f4b,#dfe7fb);--mute:light-dark(#55638a,#93a3cc);--line:light-dark(#cfd7ea,#22325f);--hot:light-dark(#c4004f,#ff6aa5);--ok:light-dark(#00705c,#4fd6b8);--bad:light-dark(#b3261e,#ff8a80);--warn:light-dark(#8a5300,#ffc266);--sel:light-dark(#dbe4fa,#1b2c5c);--kw:light-dark(#1f49c9,#8fb0ff);--mono:"Red Hat Mono",ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,select{font:500 15px "Red Hat Text",system-ui,sans-serif}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--bar);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 16px}
+h1{font:700 22px/1 "Red Hat Display",sans-serif;margin:0 4px 0 0}
+header select,header button{min-height:44px;border-radius:6px;border:1px solid #5b71a8;background:#17306a;color:#fff;padding:0 12px}
+header select{font-size:16px;max-width:240px;flex:0 1 240px}
+header button:hover{background:#24418a}
+header select option,header select optgroup{background:#fff;color:#0b1f4b}
+#state{margin-left:auto;font-size:15px;display:flex;align-items:center;gap:10px}
+#stop{background:#e0115f;border-color:#e0115f}
+</style>
+<header>
+  <h1>OBJ3</h1>
+  <select id="file" aria-label="Document"></select>
+  <button id="new">New</button>
+  <button id="reset" hidden>Restore original</button>
+  <button id="copy">Copy</button>
+  <div id="state"><span id="status" role="status">Loading interpreter…</span><button id="stop" hidden>Stop</button></div>
+</header>
+<style>
+main{flex:1;display:grid;grid-template-columns:minmax(0,var(--w,56%)) 9px minmax(0,1fr);min-height:0}
+#ed{min-height:0;overflow:hidden}
+#grip{cursor:col-resize;background:var(--side);border-inline:1px solid var(--line);touch-action:none}
+#grip:hover,#grip:focus-visible{background:var(--sel)}
+#info{overflow:auto;background:var(--side);padding:14px 16px 40px}
+#info h2{font:700 15px "Red Hat Text",sans-serif;margin:0 0 8px;color:var(--mute);display:flex;justify-content:space-between;gap:12px}
+#info h2 span{font-weight:400}
+#here{min-height:120px;margin-bottom:22px}
+#here .big{font:500 20px/1.4 var(--mono);color:var(--hot);overflow-wrap:anywhere;margin:2px 0}
+#here .in{font:400 15px/1.5 var(--mono);overflow-wrap:anywhere;margin:0}
+.meta{color:var(--mute);font-size:15px;margin:6px 0 12px}
+#here .long{font-size:15px}
+.trees{display:flex;align-items:center;gap:14px;overflow-x:auto;padding:8px 0;margin:4px 0}
+.tree{flex:0 1 auto;height:auto;max-width:100%;min-width:24px}
+.tree line{stroke:var(--mute);stroke-width:1.6}.tree circle{fill:var(--ink)}
+.tree text{font:500 15px var(--mono);fill:var(--hot);text-anchor:middle;paint-order:stroke;stroke:var(--side);stroke-width:7px;stroke-linejoin:round}
+.trees .to{flex:none;color:var(--hot);font-size:20px}.small .tree{zoom:.8}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+#info ol{list-style:none;margin:0;padding:0;counter-reset:n}
+#info ol li{counter-increment:n;display:grid;grid-template-columns:2.6em minmax(0,1fr);padding:7px 0;border-top:1px solid var(--line);font:400 14px/1.5 var(--mono);overflow-wrap:anywhere}
+#info ol li::before{content:counter(n);color:var(--mute)}
+#info ol .eq,#info ol .sb{color:var(--mute);display:block;font-size:13px}
+#info ol b{font-weight:500;color:var(--hot)}
+dl{margin:0;display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:5px 10px;font-size:14px}
+dt{color:var(--mute)}dd{margin:0;font-family:var(--mono);overflow-wrap:anywhere;white-space:pre-wrap}
+dd div{padding-left:1.6em;text-indent:-1.6em}
+dd i{font-style:normal;color:var(--mute)}
+.msg{white-space:pre-wrap;font:400 15px/1.5 var(--mono);overflow-wrap:anywhere;margin:0 0 8px}
+#all button{display:grid;grid-template-columns:2.8em minmax(0,1fr);width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:inherit;padding:8px 0;min-height:40px;cursor:pointer;font:400 14px/1.45 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap}
+#all button:hover{background:var(--sel)}
+#all button[aria-current=true]{background:var(--sel)}
+#all .ln{color:var(--mute);padding-left:4px}
+#all em{font-style:normal;color:var(--hot);font-weight:500}
+#all .note{color:var(--mute)}
+#about{color:var(--mute);font-size:14px;margin-top:26px}#about a{color:inherit}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,55fr) minmax(0,45fr)}#grip{display:none}#info{border-top:1px solid var(--line)}#state{margin-left:0;flex:1}header select{flex:1 1 150px}}
+.cm-editor{height:100%;background:var(--bg);color:var(--ink);font-size:16px}
+.cm-editor.cm-focused{outline:none}
+.cm-scroller{font-family:var(--mono)!important;line-height:1.55!important}
+.cm-gutters{background:var(--bg)!important;color:var(--mute)!important;border:0!important}
+.cm-activeLine,.cm-activeLineGutter{background:light-dark(#0b1f4b0a,#ffffff0a)!important}
+.cm-cursor{border-left-color:var(--ink)!important;border-left-width:2px!important}
+.cm-selectionBackground{background:var(--sel)!important}
+.cm-ghost{color:var(--hot);padding-left:1.6em;font-size:.92em}
+.cm-ghost.err{color:var(--bad)}.cm-ghost.wrn{color:var(--warn)}
+.cm-pending{box-shadow:inset 4px 0 0 var(--warn)}
+.cm-tooltip{background:var(--bg)!important;color:var(--ink)!important;border:1px solid var(--line)!important;font-size:14px}
+.cm-tooltip-autocomplete li[aria-selected]{background:var(--sel)!important;color:var(--ink)!important}
+.cm-diagnosticText{white-space:pre-wrap;font-family:var(--mono)}
+.cm-panels{background:var(--side)!important;color:var(--ink)!important}
+</style>
+<main>
+  <div id="ed"></div>
+  <div id="grip" role="separator" aria-orientation="vertical" aria-label="Resize panes" tabindex="0"></div>
+  <aside id="info" aria-label="Live output">
+    <section id="here"><h2>At the cursor</h2><p class="meta">Loading…</p></section>
+    <section id="all"></section>
+    <p id="about">Runs the Lean 4 port from <a href="https://github.com/sgoguen/OBJ3">sgoguen/OBJ3</a>, compiled to WebAssembly. “Certificate checked” means the checker proved sound in that port accepted the derivation. It trusts built-in arithmetic and stored <code>memo</code> values, and ignores sorts. The Tree calculus lessons follow Barry Jay’s book <a href="https://github.com/barry-jay-personal/tree-calculus">Reflective Programs in Tree Calculus</a>.</p>
+  </aside>
+</main>
+<script src="vendor/codemirror.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

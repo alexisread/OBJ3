@@ -1,0 +1,48 @@
+***> Lesson 3. Variables, waiting and recursion
+*** Chapter 4. Writing trees by hand soon gets hard. A λ
+*** helps, but the calculus does not have one, so equations
+*** translate it away.
+in calculus
+
+open RECURSION .
+ops a b c g m n : -> Tree .
+
+***> The variable alone, absent, last, or anywhere
+reduce λ 'x => 'x .
+reduce λ 'x => a .
+reduce λ 'x => a 'x .
+reduce λ 'x => 'x 'x .
+***> Two variables: swap the arguments
+reduce (λ 'x => λ 'y => 'y 'x) a b .
+
+*** The obvious way to recurse is Y f = f (Y f). It never
+*** settles: the next step is always to unfold again. So Jay
+*** makes it WAIT.
+***> wait(a,b) keeps a and b apart until a third arrives
+reduce wait(a,b) .
+reduce wait(a,b) c .
+
+*** Y2(f) uses that. On its own it is finished: look at the
+*** sort.
+***> A recursive function that is a finished program
+reduce Y2(K) .
+***> Theorem 10: given an argument, it unfolds exactly once
+reduce Y2(g) a == g a Y2(g) .
+
+***> plus is a Fork too. The recursion is inside it, asleep.
+reduce plus .
+reduce val(plus num(2) num(3)) .
+***> The two laws of addition, for every m and n
+reduce plus △ n .
+reduce plus (K m) n == K (plus m n) .
+
+*** Lists: a leaf is the empty list, and △ h t puts h in front
+*** of t. The list comes first so that Y2 can wait for it;
+*** swap turns it back.
+op map : -> Tree [memo] .
+eq map = swap(Y2(λ 'x => △ 'x (K (K △))
+      (λ 'h => λ 't => λ 'r => λ 'f =>
+         △ ('f 'h) ('r 't 'f)))) .
+***> Map g over the two-element list a, b
+reduce map g (△ a (△ b △)) .
+close

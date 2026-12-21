@@ -31,7 +31,7 @@ variable {m : Type → Type} [Monad m] {α : Type}
     flattened, so only the order of arguments of commutative operators
     can differ). -/
 partial def eqAC (c : Ctx) (a b : Term) : Bool :=
-  match a, b with
+  Term.samePtr a b || match a, b with
   | .app o as _ _, .app o' bs _ _ =>
     c.sameOp o o' && as.size == bs.size &&
     (if (c.op o).comm then

@@ -55,15 +55,12 @@ def exportSeq (c : Ctx) (S : Sig) (E : Array Eqn) (facts : List (T × T))
     (start : T) (steps : Array Step) : StateT ExportState (Except String) (List CStep × T) := do
   let mut cur := start
   let mut out : Array CStep := #[]
-  let mut k := 0
   for st in steps do
-    k := k + 1
     let (idx, σ) ← if st.builtin then do
         let s ← get
         set { s with trusted := s.trusted.push { lhs := toT c st.redex, rhs := toT c st.contractum } }
         pure (E.size + s.trusted.size, ([] : Cert.Subst))
       else pure (st.rule, st.subst.map (fun (x, t) => (x, toT c t)))
-    let Eall := (E ++ (← get).trusted).toList
     let ext := !st.before.isEmpty || !st.after.isEmpty
     let comm := match st.redex with
       | .app o _ _ _ => (c.op o).comm
@@ -74,9 +71,8 @@ def exportSeq (c : Ctx) (S : Sig) (E : Array Eqn) (facts : List (T × T))
       else (st.before.toList.map (toT c), st.after.toList.map (toT c))
     let cs : CStep := { rule := idx, σ, path := st.path, before, after,
                         conds := st.conds.toList, node := some (toT c st.node) }
-    match Cert.step S Eall facts cur cs with
-    | some u => cur := u
-    | none => throw s!"step {k} not accepted"
+    -- follow the engine; whether the step is right is for `check` to say
+    cur := replaceAt cur cs.path (cs.node.getD (.var "?"))
     out := out.push cs
   return (out.toList, cur)
 

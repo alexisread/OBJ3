@@ -1,0 +1,85 @@
+***> Lesson 2. Logic, pairs and numbers
+*** Sections 3.5 to 3.8. Nothing new is added to the calculus.
+*** All of this data is just trees, chosen so that the three
+*** rules act on them.
+in calculus
+
+*** Truth is a choice: true picks the first of two things (K),
+*** false picks the second (KI).
+obj LOGIC is
+  protecting COMBINATORS .
+  ops conj disj impl neg iff : -> Program .
+  eq conj = d(K KI) .
+  eq disj = d(K K) I .
+  eq impl = d(K K) .
+  eq neg = d(K K) (d(K KI) I) .
+  eq iff = △ (△ I neg) △ .
+endo
+
+open LOGIC .
+ops a b y : -> Tree .
+***> K chooses a, KI chooses b
+reduce K a b .
+reduce KI a b .
+***> A truth table with y left unknown covers two rows at once
+reduce conj K y .
+reduce conj KI y == KI .
+reduce disj K y == K .
+reduce disj KI y .
+reduce impl K y .
+reduce impl KI y == K .
+reduce neg K == KI .
+reduce neg KI == K .
+reduce iff K y .
+reduce iff KI K == KI .
+reduce iff KI KI == K .
+close
+
+*** A fork already holds two things, so a fork is a pair. The
+*** fork rule hands both halves to whatever comes third.
+open COMBINATORS .
+ops a b : -> Tree .
+ops first second : Tree -> Tree .
+var q : Tree .
+eq first(q) = △ q △ K .
+eq second(q) = △ q △ KI .
+***> Take a pair apart
+reduce first(△ a b) .
+reduce second(△ a b) .
+close
+
+*** Zero is a leaf and the successor is K, so n is a chain of
+*** n forks.
+obj ARITHMETIC is
+  protecting NUMERALS .
+  ops isZero pred : -> Program .
+  eq isZero = d(K (K (K KI))) (d(K K) △) .
+  eq pred = d(K KI) (d(K △) △) .
+endo
+
+***> The number 3 is a tree
+reduce num(3) .
+reduce val(K (K (K △))) .
+open ARITHMETIC .
+op n : -> Tree .
+***> These hold for every n, not just for examples
+reduce isZero △ == K .
+reduce isZero (K n) == KI .
+reduce pred △ .
+reduce pred (K n) .
+close
+
+*** Which kind of tree is it? Combinatory logic cannot ask
+*** this question; tree calculus can, because the fork rule
+*** opens programs.
+open QUERIES .
+ops p q : -> Program .
+***> isLeaf answers for a leaf, any stem and any fork
+reduce isLeaf △ == K .
+reduce isLeaf (△ p) == KI .
+reduce isLeaf (△ p q) == KI .
+***> isStem and isFork
+reduce isStem (△ p) == K .
+reduce isStem (△ p q) == KI .
+reduce isFork (△ p q) == K .
+close

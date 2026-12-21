@@ -1,0 +1,76 @@
+***> Lesson 1. Trees that are also programs
+*** These lessons follow Barry Jay's book "Reflective Programs
+*** in Tree Calculus". This one covers sections 3.2 to 3.4.
+***
+*** There is one operator, the node △, and one way to build:
+*** application. M N grafts N onto the root of M as a new
+*** branch. To type △, write "node" and accept the suggestion.
+
+obj TREE is
+  sorts Leaf Stem Fork Program Tree .
+  subsorts Leaf Stem Fork < Program < Tree .
+
+  *** gather (E e) makes a b c mean (a b) c
+  op △ : -> Leaf .                                 *** no branches
+  op __ : Leaf Program -> Stem [gather (E e)] .    *** one branch
+  op __ : Stem Program -> Fork [gather (E e)] .    *** two branches
+  op __ : Tree Tree -> Tree [gather (E e)] .       *** anything else
+
+  vars w x y z : Tree .
+  [K] eq △ △ y z = y .
+  [S] eq △ (△ x) y z = y z (x z) .
+  [F] eq △ (△ w x) y z = z w x .
+endo
+
+*** Those three equations are the whole calculus. A node with
+*** three branches must compute, and its FIRST branch picks
+*** the rule:
+***   a leaf: drop z.   a stem: copy z.   a fork: open it up.
+
+***> The sort of a result says what kind of tree it is
+reduce △ .
+reduce △ △ .
+reduce △ △ △ .
+reduce △ (△ △) (△ △) .
+
+*** "Program" is the book's word for a binary tree. The
+*** subsorts above ARE that definition, so OBJ works out which
+*** trees are programs.
+
+***> One reduction for each rule
+reduce △ △ (△ △) △ .
+reduce △ (△ △) △ △ .
+reduce △ (△ △ (△ △)) △ △ .
+
+obj COMBINATORS is
+  protecting TREE .
+  ops K I D S : -> Program .
+  op d : Tree -> Tree .
+  op d : Program -> Program .
+  var x : Tree .
+  eq K = △ △ .
+  eq I = △ (△ △) (△ △) .
+  eq d(x) = △ (△ x) .
+  eq D = △ (△ △) (△ △ △) .
+  eq S = d(K D) (d(K) (K D)) .
+endo
+
+*** To show an equation for ALL trees, use constants that OBJ
+*** knows nothing about. Whatever holds for a, b and c holds
+*** for any tree.
+open COMBINATORS .
+ops a b c : -> Tree .
+***> K keeps its first argument, I is the identity
+reduce K a b .
+reduce I a .
+***> D is the stem rule as a function; S is the classic combinator
+reduce D a b c .
+reduce S a b c .
+reduce S a b c == a c (b c) .
+***> S K K does what I does, for every a ...
+reduce S K K a == a .
+***> ... yet it is a different tree. Lesson 4 makes use of that.
+reduce S K K == I .
+***> An unknown first branch: no rule applies, so nothing happens
+reduce △ a b c .
+close

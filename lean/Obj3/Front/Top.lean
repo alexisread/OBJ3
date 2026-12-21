@@ -86,6 +86,9 @@ structure TopState where
   /-- web front end: collect structured events instead of printing -/
   web : Bool := false
   events : Array Event := #[]
+  /-- `memo` constants already computed, by module; any command that could
+      change the equations clears it -/
+  memo : Std.HashMap String (Std.HashMap OpId Term) := {}
   /-- files for `in` when there is no file system -/
   vfs : Std.HashMap String String := {}
   deriving Inhabited

@@ -87,8 +87,15 @@ def markNF : Term → Term
   | app o as s _ => app o as s true
   | t => t
 
+unsafe def samePtrImpl (a b : Term) : Bool := ptrAddrUnsafe a == ptrAddrUnsafe b
+
+/-- True only if the two terms are the same object in memory (a shortcut:
+    `false` says nothing). -/
+@[implemented_by samePtrImpl] opaque samePtr (a b : Term) : Bool
+
 /-- Structural equality ignoring the cached normal-form flag. -/
-partial def eqv : Term → Term → Bool
+partial def eqv (t u : Term) : Bool :=
+  samePtr t u || match t, u with
   | var a s, var b s' => a == b && s == s'
   | lit a _, lit b _ => a == b
   | app o as _ _, app o' bs _ _ =>
@@ -217,6 +224,13 @@ structure Ctx where
   mod : Module
   /-- print retracts instead of hiding them -/
   showRetracts : Bool := false
+  /-- leave out parentheses that `gather` makes redundant, so that
+      `(a b) c` prints as `a b c` when juxtaposition associates to the left -/
+  tidy : Bool := false
+  /-- overloaded versions of each operator, and the rules for it, worked out
+      once before a reduction (see `Ctx.prepare`); empty means not known -/
+  fam : Array (Array OpId) := #[]
+  rulesOf : Array (Array Nat) := #[]
   deriving Inhabited
 
 namespace Ctx
@@ -240,7 +254,10 @@ def sameComp (c : Ctx) (a b : SortId) : Bool :=
     and coarities in the same connected component. -/
 def sameOp (c : Ctx) (o1 o2 : OpId) : Bool :=
   o1 == o2 ||
-  (let a := c.op o1; let b := c.op o2
+  (let f1 := c.fam.getD o1 #[]
+   -- decided by the table only if both operators belong to the module
+   if !f1.isEmpty && !(c.fam.getD o2 #[]).isEmpty then f1.contains o2 else
+   let a := c.op o1; let b := c.op o2
    a.nameKey == b.nameKey && a.arity.size == b.arity.size &&
    a.retract.isNone && b.retract.isNone &&
    c.sameComp a.coarity b.coarity &&
@@ -257,6 +274,8 @@ def lub? (c : Ctx) (a b : SortId) : Option SortId :=
 
 /-- Overloaded versions of `o` visible in the module (same family). -/
 def overloads (c : Ctx) (o : OpId) : Array OpId :=
+  let f := c.fam.getD o #[]
+  if !f.isEmpty then f else
   let info := c.op o
   match c.mod.opsByName.get? info.nameKey with
   | some os => os.filter (fun o' => c.sameOp o o')

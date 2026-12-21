@@ -779,7 +779,7 @@ def stepLimit : Nat := 300
 /-- What a module declares itself (not what it imports). -/
 def moduleSummary (m : Module) (params : Array (String × String) := #[]) : TopM (List (String × J)) := do
   let env := (← get).env
-  let c : Ctx := { env, mod := m }
+  let c : Ctx := { env, mod := m, tidy := true }
   let sn (s : SortId) : String := env.sorts[s]!.name
   let own := m.sorts.filter (fun s => env.sorts[s]!.module == m.name)
   let ops := m.ops.filter (fun o => env.ops[o]!.module == m.name && env.ops[o]!.aliasOf.isNone)
@@ -829,7 +829,9 @@ def defineModule (kind : String) : TopM Unit := do
   out "=========================================="
   out s!"{kind} {name}"
   let s ← get
-  if s.env.modules.contains name then out s!"Warning: redefining module {name}"
+  if s.env.modules.contains name then
+    out s!"Warning: redefining module {name}"
+    modify fun s => { s with memo := {} }
   let startPos := s.input.pos
   let mut m ← newModule name kind
   -- parameters: elaborate the theory as a module named after the parameter
@@ -950,29 +952,38 @@ def doReduce : TopM Unit := do
     out s!"result Err: err!!({tokStr termT})"
   | some pt =>
     let t ← convertWithRetracts m pt.term
-    let c : Ctx := { env := (← get).env, mod := m }
+    let c : Ctx := { env := (← get).env, mod := m, tidy := (← get).web }
     out s!"reduce in {m.name} : {printTerm c pt.term}"
     let certify := (← get).certify
+    -- the open module may have extra equations, so its values are kept apart
+    let memoKey := if modName.isNone && (← get).openMod.isSome then "%" else m.name
     let web := (← get).web
     let ruleText (stp : Step) : String :=
+      if stp.memo then "memo" else
       match m.rules[stp.rule]? with
       | some r => if stp.builtin && !(r.rhs matches .builtin _) then "retract" else printRule c r
       | none => ""
-    let stepJ (stp : Step) (conds : List (String × J)) : J :=
+    let names (memo : Std.HashMap OpId Term) : List (Term × String) :=
+      memo.toList.filterMap fun (o, v) => if v.size < 8 then none else some (v, " ".intercalate (c.op o).name)
+    let short (nm : List (Term × String)) (t : Term) : String := printTerm c (abridge nm 6 t)
+    let stepJ (nm : List (Term × String)) (stp : Step) (conds : List (String × J)) : J :=
       .o ([("eq", .s (ruleText stp)), ("b", .b stp.builtin),
-           ("s", .a (stp.subst.reverse.map fun (x, u) => J.s s!"{x} = {printTerm c u}")),
-           ("f", .s (printTerm c stp.redex)), ("t", .s (printTerm c stp.contractum))] ++ conds)
-    let (res, st) := reduceTerm c builtinTable t ((← get).traceSteps || certify || web)
+           ("s", .a (stp.subst.reverse.map fun (x, u) => J.s s!"{x} = {short nm u}")),
+           ("f", .s (if stp.memo then printTerm c stp.redex else short nm stp.redex)),
+           ("t", .s (if stp.memo then "" else short nm stp.contractum))] ++ conds)
+    let (res, st) := reduceTerm c builtinTable t ((← get).traceSteps || certify || web) ((← get).memo.getD memoKey {})
+    modify fun s => { s with memo := s.memo.insert memoKey st.memo }
     if (← get).traceSteps then
      for stp in st.steps do
       let lbl := (m.rules[stp.rule]?.bind (·.label)).getD (toString stp.rule)
       out s!"  [{lbl}] {printTerm c stp.redex} ---> {printTerm c stp.contractum}"
+    let nm := if web then names st.memo else []
     let traceJ : List (String × J) := if !web then [] else
       [("module", .s m.name), ("input", .s (printTerm c pt.term)), ("rewrites", .n st.rewrites),
        ("steps", .a ((st.steps.toList.take stepLimit).map fun stp =>
-          stepJ stp (if stp.conds.isEmpty then [] else
+          stepJ nm stp (if stp.conds.isEmpty then [] else
             [("c", .a (stp.conds.toList.filterMap fun i => (st.conds[i]?).map fun cr =>
-              J.s (printTerm c cr.start)))]))),
+              J.s (short nm cr.start)))]))),
        ("nsteps", .n st.steps.size), ("overflow", .b st.overflow)]
     match res with
     | .ok nf =>
@@ -986,7 +997,8 @@ def doReduce : TopM Unit := do
               | .error e => .o [("ok", .null), ("why", .s e)]
               | .ok (S, E, cert) =>
                 .o [("ok", .b (Cert.check S E cert)), ("steps", .n cert.steps.length),
-                    ("conds", .n cert.conds.length), ("trusted", .n cert.trusted.length)]
+                    ("conds", .n cert.conds.length), ("trusted", .n cert.trusted.length),
+                    ("memo", .n ((st.steps ++ st.conds.flatMap (·.steps)).filter (·.memo)).size)]
         emit "reduce" (traceJ ++ [("sort", .s (c.sortName nf.sort)), ("result", .s (printTerm c nf)), ("cert", cert)])
       out s!"rewrites: {st.rewrites}"
       out s!"result {c.sortName nf.sort}: {printTerm c nf}"
@@ -1062,6 +1074,10 @@ partial def runInput : TopM Bool := do
 /-- Execute one command; returns false to quit. -/
 partial def command (tok : Token) : TopM Bool := do
   let t := tok.text
+  -- stored `memo` values survive commands that cannot change an equation
+  if !["reduce", "red", "***", "---", "***>", "--->", "obj", "th", "view", "open", "close",
+       "op", "ops", "var", "vars", "sort", "sorts"].contains t then
+    modify fun s => { s with memo := {} }
   match t with
   | "obj" | "object" =>
     let _ ← nextTok
@@ -1103,11 +1119,12 @@ partial def command (tok : Token) : TopM Bool := do
     out "=========================================="
     out s!"open {tokStr me}"
     emit "info" [("text", .s s!"opened {m.name}")]
-    modify fun s => { s with openMod := some m, openName := if t == "openr" then m.name else "" }
+    modify fun s => { s with memo := s.memo.insert "%" (s.memo.getD m.name {}), openMod := some m, openName := if t == "openr" then m.name else "" }
   | "close" =>
     let _ ← nextTok
     out "=========================================="
     out "close"
+    modify fun s => { s with memo := if s.openName != "" then {} else s.memo.erase "%" }
     let s ← get
     match s.openMod with
     | some m =>

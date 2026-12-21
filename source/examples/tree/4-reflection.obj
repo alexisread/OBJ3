@@ -1,0 +1,65 @@
+***> Lesson 4. Programs that read programs
+*** Chapter 5. A function is usually a black box: you can only
+*** run it. In tree calculus a function is a tree, and a tree
+*** can be opened.
+in calculus
+
+***> size counts the nodes of any program, itself included
+reduce val(size △) .
+reduce val(size K) .
+reduce val(size plus) .
+reduce val(size size) .
+
+*** I and S K K behave alike on every argument (lesson 1), so
+*** no black-box test can separate them. equal can.
+***> equal compares the trees, not the behaviour
+reduce equal I I == K .
+reduce equal I (S K K) == KI .
+***> It works on every program, and it is a program
+reduce equal equal equal == K .
+reduce equal plus size == KI .
+
+*** A tag is a comment that runs. It changes nothing about how
+*** g acts, but it can be read back. Jay builds types this way
+*** (section 5.5).
+open INTENSIONAL .
+ops a g c : -> Tree .
+***> g acts the same; the tag and g both come back
+reduce tag(c,g) a .
+reduce getTag tag(c,g) .
+reduce untag tag(c,g) .
+close
+
+*** Theorem 11: equal p p is true for EVERY program p. Step 1.
+*** Check how equal unfolds on a leaf, a stem and a fork.
+open INTENSIONAL .
+ops p q r s : -> Program .
+***> equal on a leaf, two stems, two forks
+reduce equal △ p == isLeaf p .
+reduce equal (△ p) (△ q) == equal p q .
+reduce equal (△ p q) (△ r s) == equal p r (equal q s) KI .
+close
+
+*** Step 2. Keep only those three laws, for a program called
+*** same, and use induction on the shape of a program: leaf,
+*** stem or fork.
+obj SAME is
+  protecting QUERIES .
+  op same : -> Program .
+  vars P Q R T : Program .
+  eq same △ P = isLeaf P .
+  eq same (△ P) (△ Q) = same P Q .
+  eq same (△ P Q) (△ R T) = same P R (same Q T) KI .
+endo
+
+open SAME .
+ops p q : -> Program .
+***> leaf: the base case
+reduce same △ △ == K .
+***> Suppose it holds for the smaller programs p and q ...
+eq same p p = K .
+eq same q q = K .
+***> ... then it holds for the stem and the fork built from them
+reduce same (△ p) (△ p) == K .
+reduce same (△ p q) (△ p q) == K .
+close
