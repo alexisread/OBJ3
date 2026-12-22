@@ -1,0 +1,72 @@
+OBJ> 
+==========================================
+obj PROPC
+==========================================
+obj BEH
+==========================================
+obj BEH1
+==========================================
+reduce in BEH1 : p1 == p2
+rewrites: 6
+result Bool: true
+==========================================
+obj BEH2
+==========================================
+reduce in BEH2 : p1 == p3
+rewrites: 6
+result Bool: true
+==========================================
+obj BEH3
+==========================================
+reduce in BEH3 : o == i1
+rewrites: 4
+result Bool: true
+==========================================
+obj BEH4
+==========================================
+reduce in BEH4 : o == p1
+rewrites: 5
+result Bool: true
+==========================================
+obj BEH5
+==========================================
+reduce in BEH5 : o == i2
+rewrites: 4
+result Bool: true
+==========================================
+obj BEH6
+==========================================
+reduce in BEH6 : o == i2
+rewrites: 4
+result Bool: true
+==========================================
+obj BEH
+Warning: redefining module BEH
+==========================================
+obj BEH1
+Warning: redefining module BEH1
+==========================================
+reduce in BEH1 : p1 == true
+rewrites: 5
+result Bool: true
+==========================================
+obj BEH2
+Warning: redefining module BEH2
+==========================================
+reduce in BEH2 : p1 == false
+rewrites: 5
+result Bool: true
+==========================================
+obj BEH3
+Warning: redefining module BEH3
+==========================================
+reduce in BEH3 : p2 == true
+rewrites: 3
+result Bool: true
+==========================================
+obj BEH4
+Warning: redefining module BEH4
+==========================================
+reduce in BEH4 : p2 == false
+rewrites: 3
+result Bool: true

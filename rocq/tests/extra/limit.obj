@@ -1,0 +1,28 @@
+*** the rewrite limit is reached while a condition is evaluated
+obj FZ is
+sorts A B C .
+subsorts A < B < C .
+ops a1 a2 a3 : -> A .
+ops b1 b2 : -> B .
+ops c1 : -> C .
+op _+_ : A A -> A [assoc comm] .
+op _+_ : C C -> C [assoc comm] .
+op _*_ : A A -> A [assoc comm id: a1] .
+op _*_ : C C -> C [assoc comm id: a1] .
+op _&_ : A A -> A [assoc comm idem] .
+op _&_ : C C -> C [assoc comm idem] .
+op f : C -> C .
+op f : A -> A .
+op g : C C -> C .
+vars X Y Z : C .
+vars U V : A .
+vars W : B .
+eq (V * V) = b1 .
+cq (Y & U) = a1 if (U * c1) == (Y & Y) .
+eq (V * V) = a1 .
+eq (Y & a3) = a1 .
+eq c1 = c1 .
+eq ((b1 * X) + (a2 * X)) = f(X) .
+eq g(((X * X) * (a1 * Z)), f((Y * a3))) = c1 .
+endo
+reduce ((g((a1 & b1), g(c1, a3)) & (b1 & c1)) * ((a3 * (b2 * b1)) & f((c1 * a3)))) .

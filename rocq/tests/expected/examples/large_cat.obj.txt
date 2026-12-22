@@ -1,0 +1,296 @@
+OBJ> 
+==========================================
+obj BSET
+==========================================
+obj SET
+==========================================
+th CAT-TH
+Warning: operator assertion being treated simply as a declaration
+==========================================
+obj CAT-SET
+Warning: operator assertion being treated simply as a declaration
+Warning: operator assertion being treated simply as a declaration
+==========================================
+view CAT-SET-AS-CAT
+==========================================
+obj CO2CONE
+Warning: operator assertion being treated simply as a declaration
+Warning: operator assertion being treated simply as a declaration
+==========================================
+th CO2PROD-TH
+Warning: operator assertion being treated simply as a declaration
+Warning: operator assertion being treated simply as a declaration
+Warning: operator assertion being treated simply as a declaration
+==========================================
+th 2INJ-TH
+==========================================
+obj CO2PROD-CAT-SET
+Error: bad module expression CO2CONE [ view to CAT-SET [ J::2INJ-TH#286 ] is sort Obj to Set
+Error: unexpected token in module: endv
+Error: sort not defined: Co2cone
+Error: sort not defined: Set
+Warning: operator assertion being treated simply as a declaration
+Error: sort not defined: Co2cone
+Error: sort not defined: Set
+Error: sort not defined: Set
+Error: sort not defined: Set
+Error: no parse for the left side of this equation: I0 ( { } )
+unknown symbols: I0 { }
+Error: no parse for the left side of this equation: I0 ( { E } + S )
+unknown symbols: I0 { } + S
+Error: no parse for the left side of this equation: I1 ( { } )
+unknown symbols: I1 { }
+Error: no parse for the left side of this equation: I1 ( { E } + S )
+unknown symbols: I1 { } + S
+Error: no parse for the left side of this equation: A ++ B
+unknown symbols: A ++ B
+Error: no parse for the left side of this equation: apex ( ucone ( A , B ) )
+unknown symbols: apex ucone A B
+Error: no parse for the left side of this equation: base ( ucone ( A , B ) )
+unknown symbols: base ucone A B
+Error: no parse for the left side of this equation: j1 ( ucone ( A , B ) ) of E
+unknown symbols: j1 ucone A B of
+Error: no parse for the left side of this equation: j2 ( ucone ( A , B ) ) of E
+unknown symbols: j2 ucone A B of
+Error: no parse for the left side of this equation: umor ( ucone ( A , B ) , cone ( F , G ) ) of E
+unknown symbols: umor ucone A B cone of
+Error: no parse for the left side of this equation: umor ( ucone ( A , B ) , cone ( F , G ) ) of E
+unknown symbols: umor ucone A B cone of
+==========================================
+make CAT-SET-INT
+Warning: operator assertion being treated simply as a declaration
+Warning: operator assertion being treated simply as a declaration
+==========================================
+make CO2PROD-CAT-SET-INT
+Error: bad module expression CO2CONE [ view to CAT-SET [ %view to INT is var I : Elt . op i0 ( I ) to ( 2 * I ) . op i0inv ( I ) to ( I quo 2 ) . op i0pred ( I ) to ( I rem 2 == 0 ) . op i1 ( I ) to 1 + ( 2 * I ) . op i1inv ( I ) to ( ( I - 1 ) quo 2 ) . op i1pred ( I ) to ( I rem 2 == 1 ) . endv ] is sort Obj to Set
+Error: unexpected token in module: endv
+Error: sort not defined: Co2cone
+Error: sort not defined: Set
+Warning: operator assertion being treated simply as a declaration
+Error: sort not defined: Co2cone
+Error: sort not defined: Set
+Error: sort not defined: Set
+Error: sort not defined: Set
+Error: no parse for the left side of this equation: I0 ( { } )
+unknown symbols: I0 { }
+Error: no parse for the left side of this equation: I0 ( { E } + S )
+unknown symbols: I0 { } S
+Error: no parse for the left side of this equation: I1 ( { } )
+unknown symbols: I1 { }
+Error: no parse for the left side of this equation: I1 ( { E } + S )
+unknown symbols: I1 { } S
+Error: no parse for the left side of this equation: A ++ B
+unknown symbols: A ++ B
+Error: no parse for the left side of this equation: apex ( ucone ( A , B ) )
+unknown symbols: apex ucone A B
+Error: no parse for the left side of this equation: base ( ucone ( A , B ) )
+unknown symbols: base ucone A B
+Error: no parse for the left side of this equation: j1 ( ucone ( A , B ) ) of E
+unknown symbols: j1 ucone A B of
+Error: no parse for the left side of this equation: j2 ( ucone ( A , B ) ) of E
+unknown symbols: j2 ucone A B of
+Error: no parse for the left side of this equation: umor ( ucone ( A , B ) , cone ( F , G ) ) of E
+unknown symbols: umor ucone A B cone of
+Error: no parse for the left side of this equation: umor ( ucone ( A , B ) , cone ( F , G ) ) of E
+unknown symbols: umor ucone A B cone of
+==========================================
+view CO2PROD-CAT-SET-INT-VIEW
+==========================================
+obj CO2PROD-TEST
+Error: sort not defined: Set
+Error: no parse for the left side of this equation: s1
+unknown symbol: s1
+Error: no parse for the left side of this equation: s2
+unknown symbol: s2
+Error: no parse for the left side of this equation: s3
+unknown symbol: s3
+Error: no parse for the left side of this equation: s4
+unknown symbol: s4
+Error: no parse for the left side of this equation: g of 3
+unknown symbol: of
+Error: no parse for the left side of this equation: g of 2
+unknown symbol: of
+Error: no parse for the left side of this equation: d0 g
+unknown symbol: d0
+Error: no parse for the left side of this equation: d1 g
+unknown symbol: d1
+==========================================
+Error: no parse for this term: base ( ucone ( s1 , s1 ) )
+unknown symbols: base ucone s1
+No successful parse for the input: 
+base ( ucone ( s1 , s1 ) )
+reduce in CO2PROD-TEST : err!!(base ( ucone ( s1 , s1 ) ))
+rewrites: 0
+result Err: err!!(base ( ucone ( s1 , s1 ) ))
+==========================================
+***> should be: <<{1};{1}>>
+==========================================
+Error: no parse for this term: apex ( ucone ( s1 , s1 ) )
+unknown symbols: apex ucone s1
+No successful parse for the input: 
+apex ( ucone ( s1 , s1 ) )
+reduce in CO2PROD-TEST : err!!(apex ( ucone ( s1 , s1 ) ))
+rewrites: 0
+result Err: err!!(apex ( ucone ( s1 , s1 ) ))
+==========================================
+***> should be: {2,3}
+==========================================
+Error: no parse for this term: umor ( ucone ( s1 , s1 ) , cone ( id s1 , id s1 ) ) of 2
+unknown symbols: umor ucone s1 cone id of
+No successful parse for the input: 
+umor ( ucone ( s1 , s1 ) , cone ( id s1 , id s1 ) ) of 2
+reduce in CO2PROD-TEST : err!!(umor ( ucone ( s1 , s1 ) , cone ( id s1 , id s1 ) ) of 2)
+rewrites: 0
+result Err: err!!(umor ( ucone ( s1 , s1 ) , cone ( id s1 , id s1 ) ) of 2)
+==========================================
+***> should be: 1
+==========================================
+Error: no parse for this term: umor ( ucone ( s1 , s1 ) , cone ( id s1 , id s1 ) ) of 3
+unknown symbols: umor ucone s1 cone id of
+No successful parse for the input: 
+umor ( ucone ( s1 , s1 ) , cone ( id s1 , id s1 ) ) of 3
+reduce in CO2PROD-TEST : err!!(umor ( ucone ( s1 , s1 ) , cone ( id s1 , id s1 ) ) of 3)
+rewrites: 0
+result Err: err!!(umor ( ucone ( s1 , s1 ) , cone ( id s1 , id s1 ) ) of 3)
+==========================================
+***> should be: 1
+==========================================
+Error: no parse for this term: base ( ucone ( s2 , s3 ) )
+unknown symbols: base ucone s2 s3
+No successful parse for the input: 
+base ( ucone ( s2 , s3 ) )
+reduce in CO2PROD-TEST : err!!(base ( ucone ( s2 , s3 ) ))
+rewrites: 0
+result Err: err!!(base ( ucone ( s2 , s3 ) ))
+==========================================
+***> should be: <<{1,2};{1,2,3}>>
+==========================================
+Error: no parse for this term: apex ( ucone ( s2 , s3 ) )
+unknown symbols: apex ucone s2 s3
+No successful parse for the input: 
+apex ( ucone ( s2 , s3 ) )
+reduce in CO2PROD-TEST : err!!(apex ( ucone ( s2 , s3 ) ))
+rewrites: 0
+result Err: err!!(apex ( ucone ( s2 , s3 ) ))
+==========================================
+***> should be: {2,4,3,5,7}
+==========================================
+Error: no parse for this term: umor ( ucone ( s2 , s3 ) , cone ( id s2 , id s3 ) ) of 2
+unknown symbols: umor ucone s2 s3 cone id of
+No successful parse for the input: 
+umor ( ucone ( s2 , s3 ) , cone ( id s2 , id s3 ) ) of 2
+reduce in CO2PROD-TEST : err!!(umor ( ucone ( s2 , s3 ) , cone ( id s2 , id s3 ) ) of 2)
+rewrites: 0
+result Err: err!!(umor ( ucone ( s2 , s3 ) , cone ( id s2 , id s3 ) ) of 2)
+==========================================
+***> should be: 1
+==========================================
+Error: no parse for this term: umor ( ucone ( s2 , s3 ) , cone ( id s2 , id s3 ) ) of 4
+unknown symbols: umor ucone s2 s3 cone id of
+No successful parse for the input: 
+umor ( ucone ( s2 , s3 ) , cone ( id s2 , id s3 ) ) of 4
+reduce in CO2PROD-TEST : err!!(umor ( ucone ( s2 , s3 ) , cone ( id s2 , id s3 ) ) of 4)
+rewrites: 0
+result Err: err!!(umor ( ucone ( s2 , s3 ) , cone ( id s2 , id s3 ) ) of 4)
+==========================================
+***> should be: 2
+==========================================
+Error: no parse for this term: umor ( ucone ( s2 , s3 ) , cone ( id s2 , id s3 ) ) of 3
+unknown symbols: umor ucone s2 s3 cone id of
+No successful parse for the input: 
+umor ( ucone ( s2 , s3 ) , cone ( id s2 , id s3 ) ) of 3
+reduce in CO2PROD-TEST : err!!(umor ( ucone ( s2 , s3 ) , cone ( id s2 , id s3 ) ) of 3)
+rewrites: 0
+result Err: err!!(umor ( ucone ( s2 , s3 ) , cone ( id s2 , id s3 ) ) of 3)
+==========================================
+***> should be: 1
+==========================================
+Error: no parse for this term: umor ( ucone ( s2 , s3 ) , cone ( id s2 , id s3 ) ) of 5
+unknown symbols: umor ucone s2 s3 cone id of
+No successful parse for the input: 
+umor ( ucone ( s2 , s3 ) , cone ( id s2 , id s3 ) ) of 5
+reduce in CO2PROD-TEST : err!!(umor ( ucone ( s2 , s3 ) , cone ( id s2 , id s3 ) ) of 5)
+rewrites: 0
+result Err: err!!(umor ( ucone ( s2 , s3 ) , cone ( id s2 , id s3 ) ) of 5)
+==========================================
+***> should be: 2
+==========================================
+Error: no parse for this term: umor ( ucone ( s2 , s3 ) , cone ( id s2 , id s3 ) ) of 7
+unknown symbols: umor ucone s2 s3 cone id of
+No successful parse for the input: 
+umor ( ucone ( s2 , s3 ) , cone ( id s2 , id s3 ) ) of 7
+reduce in CO2PROD-TEST : err!!(umor ( ucone ( s2 , s3 ) , cone ( id s2 , id s3 ) ) of 7)
+rewrites: 0
+result Err: err!!(umor ( ucone ( s2 , s3 ) , cone ( id s2 , id s3 ) ) of 7)
+==========================================
+***> should be: 3
+==========================================
+Error: no parse for this term: base ( ucone ( s4 , s3 ) )
+unknown symbols: base ucone s4 s3
+No successful parse for the input: 
+base ( ucone ( s4 , s3 ) )
+reduce in CO2PROD-TEST : err!!(base ( ucone ( s4 , s3 ) ))
+rewrites: 0
+result Err: err!!(base ( ucone ( s4 , s3 ) ))
+==========================================
+***> should be: <<{2,3};{1,2,3}>>
+==========================================
+Error: no parse for this term: apex ( ucone ( s4 , s3 ) )
+unknown symbols: apex ucone s4 s3
+No successful parse for the input: 
+apex ( ucone ( s4 , s3 ) )
+reduce in CO2PROD-TEST : err!!(apex ( ucone ( s4 , s3 ) ))
+rewrites: 0
+result Err: err!!(apex ( ucone ( s4 , s3 ) ))
+==========================================
+***> should be: {4,6,3,5,7}
+==========================================
+Error: no parse for this term: umor ( ucone ( s4 , s3 ) , cone ( g , id s3 ) ) of 4
+unknown symbols: umor ucone s4 s3 cone id of
+No successful parse for the input: 
+umor ( ucone ( s4 , s3 ) , cone ( g , id s3 ) ) of 4
+reduce in CO2PROD-TEST : err!!(umor ( ucone ( s4 , s3 ) , cone ( g , id s3 ) ) of 4)
+rewrites: 0
+result Err: err!!(umor ( ucone ( s4 , s3 ) , cone ( g , id s3 ) ) of 4)
+==========================================
+***> should be: 1
+==========================================
+Error: no parse for this term: umor ( ucone ( s4 , s3 ) , cone ( g , id s3 ) ) of 6
+unknown symbols: umor ucone s4 s3 cone id of
+No successful parse for the input: 
+umor ( ucone ( s4 , s3 ) , cone ( g , id s3 ) ) of 6
+reduce in CO2PROD-TEST : err!!(umor ( ucone ( s4 , s3 ) , cone ( g , id s3 ) ) of 6)
+rewrites: 0
+result Err: err!!(umor ( ucone ( s4 , s3 ) , cone ( g , id s3 ) ) of 6)
+==========================================
+***> should be: 2
+==========================================
+Error: no parse for this term: umor ( ucone ( s4 , s3 ) , cone ( g , id s3 ) ) of 3
+unknown symbols: umor ucone s4 s3 cone id of
+No successful parse for the input: 
+umor ( ucone ( s4 , s3 ) , cone ( g , id s3 ) ) of 3
+reduce in CO2PROD-TEST : err!!(umor ( ucone ( s4 , s3 ) , cone ( g , id s3 ) ) of 3)
+rewrites: 0
+result Err: err!!(umor ( ucone ( s4 , s3 ) , cone ( g , id s3 ) ) of 3)
+==========================================
+***> should be: 1
+==========================================
+Error: no parse for this term: umor ( ucone ( s4 , s3 ) , cone ( g , id s3 ) ) of 5
+unknown symbols: umor ucone s4 s3 cone id of
+No successful parse for the input: 
+umor ( ucone ( s4 , s3 ) , cone ( g , id s3 ) ) of 5
+reduce in CO2PROD-TEST : err!!(umor ( ucone ( s4 , s3 ) , cone ( g , id s3 ) ) of 5)
+rewrites: 0
+result Err: err!!(umor ( ucone ( s4 , s3 ) , cone ( g , id s3 ) ) of 5)
+==========================================
+***> should be: 2
+==========================================
+Error: no parse for this term: umor ( ucone ( s4 , s3 ) , cone ( g , id s3 ) ) of 7
+unknown symbols: umor ucone s4 s3 cone id of
+No successful parse for the input: 
+umor ( ucone ( s4 , s3 ) , cone ( g , id s3 ) ) of 7
+reduce in CO2PROD-TEST : err!!(umor ( ucone ( s4 , s3 ) , cone ( g , id s3 ) ) of 7)
+rewrites: 0
+result Err: err!!(umor ( ucone ( s4 , s3 ) , cone ( g , id s3 ) ) of 7)
+==========================================
+***> should be: 3

@@ -1,0 +1,36 @@
+OBJ> 
+==========================================
+obj NAT
+Warning: redefining module NAT
+==========================================
+obj LIST
+==========================================
+obj NTH
+==========================================
+th FN
+==========================================
+obj MAP
+==========================================
+obj SETUPFN
+==========================================
+obj SETUP
+==========================================
+***> base case
+==========================================
+reduce in SETUP : nth(1,map cons(e,nil)) == f(nth(1,cons(e,nil)))
+rewrites: 7
+result Bool: true
+==========================================
+***> induction step, by case analysis on P: Pos
+==========================================
+reduce in SETUP : nth(1,map cons(e,l)) == f(nth(1,cons(e,l)))
+rewrites: 6
+result Bool: true
+==========================================
+reduce in SETUP : nth(s p,map cons(e,l)) == f(nth(s p,cons(e,l)))
+rewrites: 6
+result Bool: true
+==========================================
+***> thus we can assert:
+==========================================
+obj MAP-FACT

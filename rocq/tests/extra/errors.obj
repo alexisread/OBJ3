@@ -1,0 +1,42 @@
+*** errors inside modules are reported and skipped
+obj E1 is
+  sort S .
+  op a : -> S .
+  op b : -> T .
+  op c : S -> S .
+  frobnicate the thing .
+  eq a = zork .
+  eq zork = a .
+  eq c(zork(a)) = blah .
+  eq a .
+  cq c(a) = a if q .
+  cq c(a) = a if a == a .
+  op d_ : S -> S [prec 300] .
+  op e : S S -> S [assoc comm id: zork] .
+  op-as g : S -> S for c(a) if a == a .
+  bq c(a) = (lisp code) .
+  as whatever .
+  --- a comment
+  *** ( a comment
+     over lines ) eq d a = a .
+  ---> shown comment
+  ***> ( shown too )
+  parse a .
+  [lab] eq c(c(a)) = a .
+  ev (foo (bar))
+endo
+reduce c(a) .
+reduce c(c(c(a))) .
+reduce d d a .
+reduce zork .
+reduce a b c .
+in sub/unclosed
+reduce .
+show modules .
+set trace on .
+start a .
+apply reduce at term .
+select E1 .
+reduce c(a) .
+in sub/bad-select
+reduce c(a) .

@@ -1,0 +1,13 @@
+obj E1 is sort S . op a : -> S . endo
+obj E1 is sort S . op b : -> S . endo
+reduce b .
+in sub/inner
+reduce a .
+in sub/quits
+reduce a .
+in sub/fails
+reduce a .
+close
+red a .
+in sub/fails2
+reduce a .

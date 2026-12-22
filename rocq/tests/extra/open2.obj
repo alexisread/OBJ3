@@ -1,0 +1,63 @@
+obj BASE is pr NAT . op f : Nat -> Nat . endo
+openr BASE .
+eq f(N:Nat) = 1 .
+var N : Nat .
+eq f(N) = N + 1 .
+vars-of .
+reduce f(3) .
+close
+reduce in BASE : f(4) .
+close
+open NAT .
+reduce 3 + 4 .
+in sub/bad-psort
+vars-of BASE .
+eq 1 = 2 .
+reduce 1 .
+close
+reduce in NAT : 1 .
+th GRP is
+  sort G .
+  op _*_ : G G -> G [assoc] .
+  op e : -> G .
+  op i_ : G -> G [prec 2] .
+  vars A B : G .
+  eq e * A = A .
+  eq (i A) * A = e .
+endth
+open GRP .
+ops a b : -> G .
+reduce (i a) * a * b .
+reduce b * e * (i a) * a * b .
+[named] eq a * b = b * a .
+reduce a * b * a * b * e .
+eq a * b * a = a .
+close
+obj SUBS is
+  sorts A B C D .
+  subsorts A < B < D .
+  subsort C < D .
+  op f : A -> A .
+  op f : B -> B .
+  op f : D -> D .
+  op a : -> A .
+  op b : -> B .
+  op c : -> C .
+  op t : A -> A .
+  var X : B .
+  eq f(X) = X .
+  op _u_ : D D -> D [assoc comm] .
+  op _u_ : B B -> B [assoc comm] .
+  eq X u X = X .
+endo
+reduce f(a) .
+reduce f(c) .
+reduce t(b) .
+reduce t(f(a)) .
+reduce t(c) .
+reduce a u b u a u c u b .
+reduce (a).B .
+reduce f((a).D) .
+reduce if true then a else c fi .
+reduce if false then a else c fi .
+reduce if a == b then a else b fi .

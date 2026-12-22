@@ -1,0 +1,53 @@
+OBJ> 
+==========================================
+***> Edit anything. Each command re-runs as you type.
+==========================================
+***> Put the cursor on a reduce to see every rewrite step.
+==========================================
+obj PEANO
+==========================================
+reduce in PEANO : s (s 0) + s 0
+rewrites: 2
+result Nat: s (s (s 0))
+==========================================
+reduce in PEANO : s (s 0) * s (s (s 0))
+rewrites: 13
+result Nat: s (s (s (s (s (s 0)))))
+==========================================
+open PEANO
+==========================================
+==========================================
+***> base case
+==========================================
+reduce in PEANO : l + (m + 0) == (l + m) + 0
+rewrites: 3
+result Bool: true
+==========================================
+***> induction step
+==========================================
+==========================================
+reduce in PEANO : l + (m + s n) == (l + m) + s n
+rewrites: 5
+result Bool: true
+==========================================
+close
+==========================================
+th FN
+==========================================
+obj TWICE
+==========================================
+obj SQUARE
+==========================================
+reduce in TWICE[( sq _ ) .SQUARE] : twice(3)
+rewrites: 5
+result NzNat: 81
+==========================================
+obj PROP
+==========================================
+reduce in PROP : 'a implies ('b implies 'a)
+rewrites: 10
+result Bool: true
+==========================================
+reduce in PROP : ('a implies 'b) xor (not 'b implies not 'a)
+rewrites: 13
+result Bool: false

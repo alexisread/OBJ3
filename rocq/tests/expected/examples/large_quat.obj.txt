@@ -1,0 +1,80 @@
+OBJ> 
+==========================================
+obj NAT
+Warning: redefining module NAT
+==========================================
+obj INT
+Warning: redefining module INT
+==========================================
+obj RAT
+Warning: redefining module RAT
+==========================================
+obj CPX-RAT
+==========================================
+obj QUAT-RAT
+==========================================
+obj TST
+==========================================
+reduce in TST : 3 + 2
+rewrites: 10
+result NzNat: s (s (s (s (s 0))))
+==========================================
+reduce in TST : 3 * 2
+rewrites: 12
+result NzNat: s (s (s (s (s (s 0)))))
+==========================================
+reduce in TST : p (p 3)
+rewrites: 4
+result NzNat: s 0
+==========================================
+reduce in TST : 4 > 8
+rewrites: 17
+result Bool: false
+==========================================
+reduce in TST : d(2,8)
+rewrites: 5
+result NzNat: s (s (s (s (s (s 0)))))
+==========================================
+reduce in TST : quot(7,2)
+rewrites: 38
+result NzNat: s (s (s 0))
+==========================================
+reduce in TST : gcd(9,6)
+rewrites: 39
+result NzNat: s (s (s 0))
+==========================================
+reduce in TST : - 4 + 8
+rewrites: 16
+result NzNat: s (s (s (s 0)))
+==========================================
+reduce in TST : - 4 * 2
+rewrites: 14
+result NzInt: - (s (s (s (s (s (s (s (s 0))))))))
+==========================================
+reduce in TST : 8 / - 2
+rewrites: 244
+result NzInt: - (s (s (s (s 0))))
+==========================================
+reduce in TST : (1 / 3) + (4 / 6)
+rewrites: 379
+result NzNat: s 0
+==========================================
+reduce in TST : | 1 + (2 i) |^2
+rewrites: 43
+result NzNat: s (s (s (s (s 0))))
+==========================================
+reduce in TST : | 1 + (3 i) + 1 + (- 2 i) |^2
+rewrites: 58
+result NzNat: s (s (s (s (s 0))))
+==========================================
+reduce in TST : (3 + (3 i) + (- 2 i)) / ((2 i) + 2)
+rewrites: 16
+result Quat: ((s 0 i) + s (s (s 0))) / (s (s 0) i) + s (s 0)
+==========================================
+reduce in TST : (2 + ((3 i) j)) * ((5 i) + (7 j))
+rewrites: 135
+result Quat: (s (s (s (s (s (s (s (s (s (s (s (s (s (s (s (s (s (s (s (s (s (s (s (s (s (s (s (s (s 0)))))))))))))))))))))))))))) j) + (- (s (s (s (s (s (s (s (s (s (s (s 0))))))))))) i)
+==========================================
+reduce in TST : (1 + ((1 i) j)) / (2 j)
+rewrites: 94
+result Quat: ((- (s 0) / s (s 0)) j) + ((s 0 / s (s 0)) i)

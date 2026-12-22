@@ -1,0 +1,90 @@
+OBJ> 
+==========================================
+obj E1
+Error: sort not defined: T
+Error: unexpected token in module: frobnicate
+Error: no parse for the right side of this equation: zork
+unknown symbol: zork
+Error: no parse for the left side of this equation: zork
+unknown symbol: zork
+Error: no parse for the left side of this equation: c ( zork ( a ) )
+unknown symbol: zork
+Error: bad equation: a
+Error: no parse for the condition: q
+unknown symbol: q
+Error: no parse for identity for operator e
+Warning: operator assertion being treated simply as a declaration
+Warning: no native built-in for E1:c
+Warning: 'as' not supported yet (ignored)
+Error: no parse for the left side of this equation: d a
+---> shown comment
+***> ( shown too )
+==========================================
+reduce in E1 : c(a)
+  [13] c(a) ---> a
+rewrites: 2
+result S: a
+certificate: checked (1 steps, 1 conditions, 1 trusted built-in equations)
+==========================================
+reduce in E1 : c(c(c(a)))
+  [13] c(a) ---> a
+  [13] c(a) ---> a
+  [13] c(a) ---> a
+rewrites: 6
+result S: a
+certificate: checked (3 steps, 3 conditions, 3 trusted built-in equations)
+==========================================
+Error: no parse for this term: d d a
+No successful parse for the input: 
+d d a
+reduce in E1 : err!!(d d a)
+rewrites: 0
+result Err: err!!(d d a)
+==========================================
+Error: no parse for this term: zork
+unknown symbol: zork
+No successful parse for the input: 
+zork
+reduce in E1 : err!!(zork)
+rewrites: 0
+result Err: err!!(zork)
+==========================================
+Error: no parse for this term: a b c
+unknown symbol: b
+No successful parse for the input: 
+a b c
+reduce in E1 : err!!(a b c)
+rewrites: 0
+result Err: err!!(a b c)
+==========================================
+Error: no parse for this term: ( a . red swallowed .
+unknown symbols: red swallowed
+No successful parse for the input: 
+( a . red swallowed .
+reduce in E1 : err!!(( a . red swallowed .)
+rewrites: 0
+result Err: err!!(( a . red swallowed .)
+==========================================
+Error: no parse for this term: 
+No successful parse for the input: 
+
+reduce in E1 : err!!()
+rewrites: 0
+result Err: err!!()
+==========================================
+start: proof-score commands are not supported yet
+==========================================
+apply: proof-score commands are not supported yet
+==========================================
+reduce in E1 : c(a)
+  [13] c(a) ---> a
+rewrites: 2
+result S: a
+certificate: checked (1 steps, 1 conditions, 1 trusted built-in equations)
+Error: undefined module: NOPE
+==========================================
+reduce in E1 : c(a)
+  [13] c(a) ---> a
+rewrites: 2
+result S: a
+certificate: checked (1 steps, 1 conditions, 1 trusted built-in equations)

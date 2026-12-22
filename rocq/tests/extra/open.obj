@@ -1,0 +1,48 @@
+*** open modules, theories, let, strategies, memo, idempotence
+obj BASE is
+  pr NAT .
+  op f : Nat -> Nat .
+  op g : Nat Nat -> Nat [strat (1 0)] .
+  op h : Nat Nat -> Nat [strat (-1 2 0)] .
+  op big : -> Nat [memo] .
+  op _+++_ : Nat Nat -> Nat [assoc comm idem] .
+  op _&&_ : Nat Nat -> Nat [assoc idem] .
+  op k : Nat Nat -> Nat [comm] .
+  var N M : Nat .
+  eq f(0) = 1 .
+  cq f(N) = N * f(p N) if N > 0 .
+  eq g(N, M) = N .
+  eq h(N, 0) = N .
+  eq big = f(10) .
+  eq k(0, N) = N + 100 .
+endo
+reduce f(6) .
+reduce g(2 + 3, 1 + 1) .
+reduce h(2 + 3, 1 + 1) .
+reduce h(2 + 3, 0 * 1) .
+reduce big + big .
+reduce big .
+reduce 1 +++ 2 +++ 1 +++ 3 +++ 2 .
+reduce 1 && 1 && 2 && 1 && 1 .
+reduce k(5, 0) + k(0, 6) .
+open .
+let x = f(3) .
+let y : Nat = x + 1 .
+var Z : Nat .
+eq f(Z) = 7 .
+reduce x + y .
+reduce in BASE : f(3) .
+reduce big .
+op extra : -> Nat .
+eq extra = 42 .
+reduce extra .
+sort New .
+op n : New -> New .
+ops p q : -> New .
+ops (r _) (_ s) : New -> New .
+eq r p = n(q) .
+reduce r p .
+reduce (r p) s .
+in sub/bad-word
+close
+reduce extra .

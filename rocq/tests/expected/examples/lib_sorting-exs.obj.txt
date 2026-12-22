@@ -1,0 +1,68 @@
+OBJ> 
+==========================================
+obj LIST
+==========================================
+th POSET
+==========================================
+obj LEXL
+==========================================
+obj LIST
+Warning: redefining module LIST
+==========================================
+th POSET
+Warning: redefining module POSET
+==========================================
+obj SORTING
+==========================================
+view NATD
+==========================================
+reduce in SORTING[NATD] : sorting 18 5 6 3
+rewrites: 131
+result NeList: 3 5 6 18
+==========================================
+***> should contain: 3 6 18
+==========================================
+reduce in SORTING[NATD] : sorting 8 5 4 2
+rewrites: 131
+result NeList: 2 5 4 8
+==========================================
+***> should contain: 2 4 8
+==========================================
+reduce in SORTING[NATD] : sorting 6 3 1
+rewrites: 71
+result NeList: 1 3 6
+==========================================
+***> should be: 1 3 6
+==========================================
+reduce in SORTING[INT] : unsorted 1 2 3 4
+rewrites: 6
+result Bool: unsorted 1 2 3 4
+==========================================
+***> should not be: true
+==========================================
+reduce in SORTING[INT] : unsorted 4 1 2 3
+rewrites: 2
+result Bool: true
+==========================================
+***> should be: true
+==========================================
+reduce in SORTING[INT] : sorting 1 4 2 3
+rewrites: 30
+result NeList: 1 2 3 4
+==========================================
+***> should be: 1 2 3 4
+==========================================
+make SORTING-PH-LIST
+Error: no parse for identity for operator _ _
+==========================================
+reduce in SORTING-PH-LIST : sorting ('b . 'a) ('a . 'a) ('a . 'b)
+rewrites: 2
+result List: 'b . 'a 'a . 'a 'a . 'b
+==========================================
+***> should be: ('a . 'a)('a . 'b)('b . 'a)
+==========================================
+reduce in SORTING[NATD] : sorting 18 6 5 3 1
+rewrites: 324
+result NeList: 1 3 5 6 18
+==========================================
+***> should contain: 1 3 6 18

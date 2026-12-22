@@ -1,0 +1,65 @@
+OBJ> 
+==========================================
+obj PROPC
+==========================================
+reduce in PROPC : 'a or not 'a
+rewrites: 9
+result Bool: true
+==========================================
+reduce in PROPC : 'a or 'b iff 'b or 'a
+rewrites: 9
+result Bool: true
+==========================================
+reduce in PROPC : 'a implies ('b implies 'a)
+rewrites: 10
+result Bool: true
+==========================================
+reduce in PROPC : 'a implies 'b iff not 'b implies not 'a
+rewrites: 19
+result Bool: true
+==========================================
+reduce in PROPC : not ('a or 'b) iff (not 'a) and not 'b
+rewrites: 17
+result Bool: true
+==========================================
+reduce in PROPC : 'c or 'c and 'd iff 'c
+rewrites: 7
+result Bool: true
+==========================================
+reduce in PROPC : 'a iff 'a iff 'a iff 'a
+rewrites: 9
+result Bool: true
+==========================================
+reduce in PROPC : 'p implies 'q and 'r iff ('p implies 'q) and ('p implies 'r)
+rewrites: 25
+result Bool: true
+==========================================
+reduce in PROPC : 'a iff not 'b
+rewrites: 4
+result Prop: 'a xor 'b
+==========================================
+***> should be: 'a xor 'b
+==========================================
+reduce in PROPC : ('a and 'b) xor 'c xor 'b and 'a
+rewrites: 2
+result Id: 'c
+==========================================
+***> should be: 'c
+==========================================
+reduce in PROPC : 'a implies ('b implies not 'a)
+rewrites: 12
+result Prop: ('a and 'b) xor true
+==========================================
+***> should be: true xor ('b and 'a)
+==========================================
+reduce in PROPC : 'a and not 'a
+rewrites: 5
+result Bool: false
+==========================================
+***> should be: false
+==========================================
+reduce in PROPC : 'a iff 'a iff 'a
+rewrites: 6
+result Id: 'a
+==========================================
+***> should be: 'a

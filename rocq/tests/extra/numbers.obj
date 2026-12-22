@@ -1,0 +1,48 @@
+*** arithmetic built-ins, literals and their sorts
+reduce in RAT : 3 + 4 * 5 - 2 .
+reduce in RAT : 1/2 + 1/3 .
+reduce in RAT : -4/6 .
+reduce in RAT : 4/2 .
+reduce in RAT : -4/2 + 0 .
+reduce in RAT : 2/3 * 3/2 .
+reduce in RAT : 7/2 / 3/4 .
+reduce in RAT : 7/2 / -3/4 .
+reduce in RAT : 7/2 rem 2/3 .
+reduce in RAT : -7/2 rem 2/3 .
+reduce in RAT : 1/2 < 2/3 and 2/3 <= 2/3 .
+reduce in RAT : 1/2 >= 2/3 or 1/2 > 2/3 .
+reduce in RAT : 5 / 0 .
+reduce in RAT : - 1/2 .
+reduce in RAT : -0 .
+reduce in RAT : 00012 + 1 .
+reduce in INT : -7 quo 2 .
+reduce in INT : -7 rem 2 .
+reduce in INT : 7 quo -2 .
+reduce in INT : 7 rem -2 .
+reduce in INT : 3 divides 12 .
+reduce in INT : 5 divides 12 .
+reduce in INT : s -1 .
+reduce in INT : - 5 - 3 .
+reduce in INT : -5 - -5 .
+reduce in NAT : sd(3,10) + sd(10,3) .
+reduce in NAT : p 5 .
+reduce in NAT : p 1 .
+reduce in NAT : p 0 .
+reduce in NAT : 17 quo 5 .
+reduce in NAT : 17 rem 5 .
+reduce in NAT : 5 - 3 .
+reduce in NZNAT : d(3,3) + d(3,9) + quot(17,5) + quot(3,5) .
+reduce in NAT : 123456789012345678901234567890 * 987654321098765432109876543210 .
+reduce in NAT : 123456789012345678901234567890 rem 97 .
+reduce in NAT : 0 < 0 .
+reduce in NAT : 3 == 3 and 3 =/= 4 .
+reduce in IDENTICAL : true === false .
+reduce in IDENTICAL : (true and false) =/== (false and true) .
+reduce in ID : foo < bar .
+reduce in ID : bar < foo .
+reduce in ID : bar == bar .
+reduce in QIDL : 'a < 'b .
+reduce in QIDL : 'b < 'a .
+reduce in QIDL : 'b == 'b1 .
+reduce in 2TUPLE[NAT,INT] : 1* << 3 ; -4 >> .
+reduce in 3TUPLE[NAT,INT,BOOL] : 3* << 3 ; -4 ; true >> .

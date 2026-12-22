@@ -1,0 +1,39 @@
+OBJ> 
+==========================================
+***> Retry-safe requests: theories as semantic interfaces
+==========================================
+th UPDATE
+==========================================
+th RETRY-SAFE
+==========================================
+obj DELIVERY
+==========================================
+***> Reason before implementing
+==========================================
+open DELIVERY
+==========================================
+==========================================
+==========================================
+reduce in DELIVERY : twice(r,s) == once(r,s)
+rewrites: 4
+result Bool: true
+==========================================
+close
+==========================================
+obj COUNTER
+==========================================
+view ASSIGNMENT
+==========================================
+***> Assignment: retrying should leave the same state.
+==========================================
+reduce in DELIVERY[ASSIGNMENT] : twice(amount(5),counter(10))
+rewrites: 3
+result Counter: counter(5)
+==========================================
+view ADDITION
+==========================================
+***> Addition: retrying changes the state again.
+==========================================
+reduce in DELIVERY[ADDITION] : twice(amount(5),counter(10))
+rewrites: 5
+result Counter: counter(20)

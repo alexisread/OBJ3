@@ -1,0 +1,2 @@
+reduce in MAPPED[view to INT is op f X:Elt to - X:Elt . endv] : map (1 2 3) .
+red not-reached .

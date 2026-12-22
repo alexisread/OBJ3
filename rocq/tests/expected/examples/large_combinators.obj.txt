@@ -1,0 +1,37 @@
+OBJ> 
+==========================================
+obj COMINATORS
+==========================================
+open 
+==========================================
+==========================================
+reduce in COMINATORS : ((S K) K) m == I m
+rewrites: 4
+result Bool: true
+==========================================
+reduce in COMINATORS : ((S K) S) m == I m
+rewrites: 4
+result Bool: true
+==========================================
+reduce in COMINATORS : (((S I) I) I) m == I m
+rewrites: 7
+result Bool: true
+==========================================
+reduce in COMINATORS : (K m) n == (((S ((S (K S)) ((S (K K)) K))) (K ((S K) K))) m) n
+rewrites: 13
+result Bool: true
+==========================================
+reduce in COMINATORS : ((S m) n) p == ((((S ((S (K S)) ((S (K (S (K S)))) ((S (K (S (K K)))) S)))) (K (K ((S K) K)))) m) n) p
+rewrites: 21
+result Bool: true
+==========================================
+reduce in COMINATORS : (((S (K K)) m) n) p == ((((S ((S (K S)) ((S (K K)) ((S (K S)) K)))) (K K)) m) n) p
+rewrites: 17
+result Bool: true
+==========================================
+==========================================
+reduce in COMINATORS : (((X X) X) X) m == (X (X (X X))) m
+rewrites: 27
+result Bool: true
+==========================================
+close

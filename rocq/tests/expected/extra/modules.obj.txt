@@ -1,0 +1,186 @@
+OBJ> 
+==========================================
+obj LST
+==========================================
+reduce in LST[NAT] : head (3 4 5)
+  [40] head (3 4 5) ---> 3
+rewrites: 1
+result NzNat: 3
+certificate: checked (1 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in LST[NAT] : len (3 4 5 6)
+  [45] len (3 4 5 6) ---> 1 + len (4 5 6)
+  [45] len (4 5 6) ---> 1 + len (5 6)
+  [45] len (5 6) ---> 1 + len 6
+  [46] len 6 ---> 1 + len nil
+  [44] len nil ---> 0
+  [38] 1 + 0 ---> 1
+  [13] 1 + 1 ---> 2
+  [13] 1 + 2 ---> 3
+  [13] 1 + 3 ---> 4
+rewrites: 9
+result NzNat: 4
+certificate: checked (9 steps, 0 conditions, 3 trusted built-in equations)
+==========================================
+reduce in LST[NAT] : tail (1 2 3)
+  [42] tail (1 2 3) ---> 2 3
+rewrites: 1
+result NeList: 2 3
+certificate: checked (1 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in LST[NAT] : tail (tail (tail (1 2 3)))
+  [42] tail (1 2 3) ---> 2 3
+  [0] 2 3 ---> 2 3
+  [42] tail (2 3) ---> 3
+  [0] 3 ---> 3
+  [43] tail 3 ---> nil
+rewrites: 5
+result List: nil
+certificate: checked (5 steps, 0 conditions, 2 trusted built-in equations)
+==========================================
+reduce in LST[NAT] : head (tail (1 2 3))
+  [42] tail (1 2 3) ---> 2 3
+  [0] 2 3 ---> 2 3
+  [40] head (2 3) ---> 2
+rewrites: 3
+result NzNat: 2
+certificate: checked (3 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+reduce in LST[NAT] : head nil
+rewrites: 0
+result Nat: head nil
+certificate: checked (0 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in LST[INT] * (op nil to empty , sort List to Seq) : tail (1 -2 3 empty)
+  [63] 1 -2 3 empty ---> 1 -2 3
+  [57] tail (1 -2 3) ---> -2 3
+rewrites: 2
+result NeList: -2 3
+certificate: checked (2 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in LST[NAT] * (op len _ to size _) : size (1 2 3)
+  [45] size (1 2 3) ---> 1 + size (2 3)
+  [45] size (2 3) ---> 1 + size 3
+  [46] size 3 ---> 1 + size nil
+  [44] size nil ---> 0
+  [38] 1 + 0 ---> 1
+  [13] 1 + 1 ---> 2
+  [13] 1 + 2 ---> 3
+rewrites: 7
+result NzNat: 3
+certificate: checked (7 steps, 0 conditions, 2 trusted built-in equations)
+==========================================
+make NATLIST
+==========================================
+reduce in NATLIST : 1 2 3 4 == 1 2 3 4
+  [2] 1 2 3 4 == 1 2 3 4 ---> true
+rewrites: 1
+result Bool: true
+certificate: checked (1 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+reduce in LST[LST [ NAT ] * ( sort List to NatList , op _ _ to _ ; _ )] : len ((1 ; 2) (3 ; 4))
+  [55] len ((1 ; 2) (3 ; 4)) ---> 1 + len (3 ; 4)
+  [45] len (3 ; 4) ---> 1 + len 4
+  [46] len 4 ---> 1 + len nil
+  [44] len nil ---> 0
+  [38] 1 + 0 ---> 1
+  [13] 1 + 1 ---> 2
+  [13] 1 + 2 ---> 3
+rewrites: 7
+result NzNat: 3
+certificate: checked (7 steps, 0 conditions, 2 trusted built-in equations)
+==========================================
+th FUN
+==========================================
+obj MAPPED
+==========================================
+reduce in MAPPED[( s _ ) .NAT] : map (1 2 3)
+  [51] map (1 2 3) ---> s 1 map (2 3)
+  [21] s 1 ---> 2
+  [51] map (2 3) ---> s 2 map 3
+  [21] s 2 ---> 3
+  [52] map 3 ---> s 3 map nil
+  [21] s 3 ---> 4
+  [50] map nil ---> nil
+  [48] 4 nil ---> 4
+rewrites: 8
+result NeList: 2 3 4
+certificate: checked (8 steps, 0 conditions, 3 trusted built-in equations)
+Error: view: operator not found f X:Elt
+==========================================
+reduce in MAPPED[view to INT is var X : Elt . op f X to X * X + 1 . endv] : map (1 2 3)
+  [66] map (1 2 3) ---> 1 * 1 + 1 map (2 3)
+  [15] 1 * 1 ---> 1
+  [13] 1 + 1 ---> 2
+  [66] map (2 3) ---> 2 * 2 + 1 map 3
+  [15] 2 * 2 ---> 4
+  [13] 4 + 1 ---> 5
+  [67] map 3 ---> 3 * 3 + 1 map nil
+  [15] 3 * 3 ---> 9
+  [13] 9 + 1 ---> 10
+  [65] map nil ---> nil
+  [63] 10 nil ---> 10
+rewrites: 11
+result NeList: 2 5 10
+certificate: checked (11 steps, 0 conditions, 6 trusted built-in equations)
+==========================================
+view NEG
+==========================================
+reduce in MAPPED[NEG] : map (1 -2 0)
+  [66] map (1 -2 0) ---> - 1 map (-2 0)
+  [40] - 1 ---> -1
+  [66] map (-2 0) ---> - -2 map 0
+  [40] - -2 ---> 2
+  [67] map 0 ---> - 0 map nil
+  [40] - 0 ---> 0
+  [65] map nil ---> nil
+  [63] 0 nil ---> 0
+rewrites: 8
+result NeList: -1 2 0
+certificate: checked (8 steps, 0 conditions, 3 trusted built-in equations)
+==========================================
+view BADV
+Error: view: operator not found f _
+==========================================
+view BADS
+Error: view: sort not found Nonesuch
+==========================================
+obj USES
+==========================================
+reduce in USES : head (b a)
+  [40] head (b a) ---> b
+rewrites: 1
+result Mine: b
+certificate: checked (1 steps, 0 conditions, 0 trusted built-in equations)
+Error: unexpected input: dfn
+==========================================
+obj D
+==========================================
+reduce in D : rev(1 2 3 4)
+  [51] rev(1 2 3 4) ---> rev(2 3 4) 1
+  [51] rev(2 3 4) ---> rev(3 4) 2
+  [51] rev(3 4) ---> rev(4) 3
+  [52] rev(4) ---> rev(nil) 4
+  [50] rev(nil) ---> nil
+  [47] nil 4 ---> 4
+rewrites: 6
+result NeList: 4 3 2 1
+certificate: checked (6 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in LST : nil
+rewrites: 0
+result List: nil
+certificate: checked (0 steps, 0 conditions, 0 trusted built-in equations)
+Error: undefined module: NONESUCH
+Error: wrong number of parameters for LST
+==========================================
+reduce in NAT + LST [ INT ] + QID : len (1 2) + 3
+  [60] len (1 2) ---> 1 + len 2
+  [61] len 2 ---> 1 + len nil
+  [59] len nil ---> 0
+  [38] 1 + 0 ---> 1
+  [13] 1 + 1 ---> 2
+  [13] 2 + 3 ---> 5
+rewrites: 6
+result NzNat: 5
+certificate: checked (6 steps, 0 conditions, 2 trusted built-in equations)

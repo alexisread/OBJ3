@@ -1,0 +1,152 @@
+OBJ> 
+==========================================
+obj BASE
+==========================================
+open BASE
+==========================================
+Error: no parse for the left side of this equation: f ( N:Nat )
+unknown symbol: N:Nat
+==========================================
+==========================================
+==========================================
+==========================================
+reduce in BASE : f(3)
+  [40] f(3) ---> 3 + 1
+  [13] 3 + 1 ---> 4
+rewrites: 2
+result NzNat: 4
+certificate: checked (2 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+close
+==========================================
+reduce in BASE : f(4)
+  [40] f(4) ---> 4 + 1
+  [13] 4 + 1 ---> 5
+rewrites: 2
+result NzNat: 5
+certificate: checked (2 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+close
+Warning: no module open
+==========================================
+open NAT
+==========================================
+reduce in NAT : 3 + 4
+  [13] 3 + 4 ---> 7
+rewrites: 1
+result NzNat: 7
+certificate: checked (1 steps, 0 conditions, 1 trusted built-in equations)
+Error: unexpected input: psort
+==========================================
+==========================================
+==========================================
+reduce in NAT : 1
+rewrites: 0
+result NzNat: 1
+certificate: checked (0 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+close
+==========================================
+reduce in NAT : 1
+rewrites: 0
+result NzNat: 1
+certificate: checked (0 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+th GRP
+==========================================
+open GRP
+==========================================
+==========================================
+reduce in GRP : i a * a * b
+  [14] i a * a ---> e
+  [13] e * b ---> b
+rewrites: 2
+result G: b
+certificate: checked (2 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in GRP : b * e * i a * a * b
+  [13] e * i a ---> i a
+  [14] i a * a ---> e
+  [13] e * b ---> b
+rewrites: 3
+result G: b * b
+certificate: checked (3 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+==========================================
+==========================================
+reduce in GRP : a * b * a * b * e
+  [named] a * b ---> b * a
+  [named] a * b ---> b * a
+  [named] a * b ---> b * a
+rewrites: 3
+result G: b * b * a * a * e
+certificate: checked (3 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+==========================================
+close
+==========================================
+obj SUBS
+==========================================
+reduce in SUBS : f(a)
+  [13] f(a) ---> a
+rewrites: 1
+result A: a
+certificate: checked (1 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in SUBS : f(c)
+rewrites: 0
+result D: f(c)
+certificate: checked (0 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in SUBS : t(b)
+rewrites: 0
+result A: t(b)
+certificate: checked (0 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in SUBS : t(f(a))
+  [13] f(a) ---> a
+rewrites: 1
+result A: t(a)
+certificate: checked (1 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in SUBS : t(c)
+rewrites: 0
+result A: t(c)
+certificate: checked (0 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in SUBS : a u b u a u c u b
+  [14] a u a ---> a
+  [14] b u b ---> b
+rewrites: 2
+result D: b u a u c
+certificate: checked (2 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in SUBS : a
+rewrites: 0
+result A: a
+certificate: checked (0 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in SUBS : f(a)
+  [13] f(a) ---> a
+rewrites: 1
+result A: a
+certificate: checked (1 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in SUBS : if true then a else c fi
+  [0] if true then a else c fi ---> a
+rewrites: 1
+result A: a
+certificate: checked (1 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in SUBS : if false then a else c fi
+  [1] if false then a else c fi ---> c
+rewrites: 1
+result C: c
+certificate: checked (1 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in SUBS : if a == b then a else b fi
+  [2] a == b ---> false
+  [1] if false then a else b fi ---> b
+rewrites: 2
+result B: b
+certificate: checked (2 steps, 0 conditions, 1 trusted built-in equations)

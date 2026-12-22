@@ -39,3 +39,9 @@ Notes on the port:
 
 `web/` holds a browser editor with live output, built on the Lean 4 port in
 `lean/`. Run `web/build.sh serve`; see `web/README.md`.
+
+## Rocq port
+
+`rocq/` holds a port of the interpreter to Rocq, equivalent to the Lean one
+in `lean/`, with a proven certificate checker. Run `make -C rocq`; see
+`rocq/README.md`.

@@ -1,0 +1,18 @@
+OBJ> 
+==========================================
+obj NAT
+Warning: redefining module NAT
+==========================================
+***> base case, x = 0
+==========================================
+reduce in NAT : 0 * 0 * 0 == 0
+rewrites: 2
+result Bool: true
+==========================================
+***> induction step
+==========================================
+obj VARS
+==========================================
+reduce in VARS : (s x) * (s x) * s x == s x
+rewrites: 14
+result Bool: true

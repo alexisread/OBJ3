@@ -1,0 +1,3 @@
+obj INNER is sort S . op a : -> S . endo
+in deeper.obj
+reduce a .

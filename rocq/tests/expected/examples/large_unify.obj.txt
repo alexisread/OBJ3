@@ -1,0 +1,111 @@
+OBJ> 
+==========================================
+obj LIST
+==========================================
+obj SUBST
+==========================================
+***> first without occur check
+==========================================
+obj UNIFY
+==========================================
+Error: no parse for this term: unify 'f [ 'g [ 'X ] 'Y ] = 'f [ 'g [ 'h [ 'Y ] ] 'h [ 'Z ] ]
+No successful parse for the input: 
+unify 'f [ 'g [ 'X ] 'Y ] = 'f [ 'g [ 'h [ 'Y ] ] 'h [ 'Z ] ]
+reduce in UNIFY : err!!(unify 'f [ 'g [ 'X ] 'Y ] = 'f [ 'g [ 'h [ 'Y ] ] 'h [ 'Z ] ])
+rewrites: 0
+result Err: err!!(unify 'f [ 'g [ 'X ] 'Y ] = 'f [ 'g [ 'h [ 'Y ] ] 'h [ 'Z ] ])
+==========================================
+Error: no parse for this term: unify 'f [ 'X 'Y ] = 'f [ 'Y 'g [ 'Y ] ]
+No successful parse for the input: 
+unify 'f [ 'X 'Y ] = 'f [ 'Y 'g [ 'Y ] ]
+reduce in UNIFY : err!!(unify 'f [ 'X 'Y ] = 'f [ 'Y 'g [ 'Y ] ])
+rewrites: 0
+result Err: err!!(unify 'f [ 'X 'Y ] = 'f [ 'Y 'g [ 'Y ] ])
+==========================================
+Error: no parse for this term: unify ( 'f [ 'g [ 'X ] 'Y ] = 'f [ 'g [ 'h [ 'Y ] ] 'h [ 'Z ] ] ) & ( 'h [ 'X ] = 'Z )
+No successful parse for the input: 
+unify ( 'f [ 'g [ 'X ] 'Y ] = 'f [ 'g [ 'h [ 'Y ] ] 'h [ 'Z ] ] ) & ( 'h [ 'X ] = 'Z )
+reduce in UNIFY : err!!(unify ( 'f [ 'g [ 'X ] 'Y ] = 'f [ 'g [ 'h [ 'Y ] ] 'h [ 'Z ] ] ) & ( 'h [ 'X ] = 'Z ))
+rewrites: 0
+result Err: err!!(unify ( 'f [ 'g [ 'X ] 'Y ] = 'f [ 'g [ 'h [ 'Y ] ] 'h [ 'Z ] ] ) & ( 'h [ 'X ] = 'Z ))
+==========================================
+Error: no parse for this term: unify 'f [ 'X 'g [ 'Y ] ] = 'f [ 'Z 'Z ]
+No successful parse for the input: 
+unify 'f [ 'X 'g [ 'Y ] ] = 'f [ 'Z 'Z ]
+reduce in UNIFY : err!!(unify 'f [ 'X 'g [ 'Y ] ] = 'f [ 'Z 'Z ])
+rewrites: 0
+result Err: err!!(unify 'f [ 'X 'g [ 'Y ] ] = 'f [ 'Z 'Z ])
+==========================================
+Error: no parse for this term: unify 'f [ 'X 'g [ 'Y ] ] = 'f [ 'Z ]
+No successful parse for the input: 
+unify 'f [ 'X 'g [ 'Y ] ] = 'f [ 'Z ]
+reduce in UNIFY : err!!(unify 'f [ 'X 'g [ 'Y ] ] = 'f [ 'Z ])
+rewrites: 0
+result Err: err!!(unify 'f [ 'X 'g [ 'Y ] ] = 'f [ 'Z ])
+==========================================
+Error: no parse for this term: unify 'f [ 'Y 'g [ 'Y ] ] = 'f [ 'h [ 'Z ] 'Z ]
+No successful parse for the input: 
+unify 'f [ 'Y 'g [ 'Y ] ] = 'f [ 'h [ 'Z ] 'Z ]
+reduce in UNIFY : err!!(unify 'f [ 'Y 'g [ 'Y ] ] = 'f [ 'h [ 'Z ] 'Z ])
+rewrites: 0
+result Err: err!!(unify 'f [ 'Y 'g [ 'Y ] ] = 'f [ 'h [ 'Z ] 'Z ])
+==========================================
+Error: no parse for this term: unify 'f [ 'Y 'a [ nil ] ] = 'f [ 'g [ 'a [ nil ] ] 'Z ]
+No successful parse for the input: 
+unify 'f [ 'Y 'a [ nil ] ] = 'f [ 'g [ 'a [ nil ] ] 'Z ]
+reduce in UNIFY : err!!(unify 'f [ 'Y 'a [ nil ] ] = 'f [ 'g [ 'a [ nil ] ] 'Z ])
+rewrites: 0
+result Err: err!!(unify 'f [ 'Y 'a [ nil ] ] = 'f [ 'g [ 'a [ nil ] ] 'Z ])
+==========================================
+***> now add occur check
+==========================================
+obj UNIFY-OCH
+==========================================
+Error: no parse for this term: unify 'f [ 'g [ 'X ] 'Y ] = 'f [ 'g [ 'h [ 'Y ] ] 'h [ 'Z ] ]
+No successful parse for the input: 
+unify 'f [ 'g [ 'X ] 'Y ] = 'f [ 'g [ 'h [ 'Y ] ] 'h [ 'Z ] ]
+reduce in UNIFY-OCH : err!!(unify 'f [ 'g [ 'X ] 'Y ] = 'f [ 'g [ 'h [ 'Y ] ] 'h [ 'Z ] ])
+rewrites: 0
+result Err: err!!(unify 'f [ 'g [ 'X ] 'Y ] = 'f [ 'g [ 'h [ 'Y ] ] 'h [ 'Z ] ])
+==========================================
+Error: no parse for this term: unify 'f [ 'X 'Y ] = 'f [ 'Y 'g [ 'Y ] ]
+No successful parse for the input: 
+unify 'f [ 'X 'Y ] = 'f [ 'Y 'g [ 'Y ] ]
+reduce in UNIFY-OCH : err!!(unify 'f [ 'X 'Y ] = 'f [ 'Y 'g [ 'Y ] ])
+rewrites: 0
+result Err: err!!(unify 'f [ 'X 'Y ] = 'f [ 'Y 'g [ 'Y ] ])
+==========================================
+Error: no parse for this term: unify ( 'f [ 'g [ 'X ] 'Y ] = 'f [ 'g [ 'h [ 'Y ] ] 'h [ 'Z ] ] ) & ( 'h [ 'X ] = 'Z )
+No successful parse for the input: 
+unify ( 'f [ 'g [ 'X ] 'Y ] = 'f [ 'g [ 'h [ 'Y ] ] 'h [ 'Z ] ] ) & ( 'h [ 'X ] = 'Z )
+reduce in UNIFY-OCH : err!!(unify ( 'f [ 'g [ 'X ] 'Y ] = 'f [ 'g [ 'h [ 'Y ] ] 'h [ 'Z ] ] ) & ( 'h [ 'X ] = 'Z ))
+rewrites: 0
+result Err: err!!(unify ( 'f [ 'g [ 'X ] 'Y ] = 'f [ 'g [ 'h [ 'Y ] ] 'h [ 'Z ] ] ) & ( 'h [ 'X ] = 'Z ))
+==========================================
+Error: no parse for this term: unify 'f [ 'X 'g [ 'Y ] ] = 'f [ 'Z 'Z ]
+No successful parse for the input: 
+unify 'f [ 'X 'g [ 'Y ] ] = 'f [ 'Z 'Z ]
+reduce in UNIFY-OCH : err!!(unify 'f [ 'X 'g [ 'Y ] ] = 'f [ 'Z 'Z ])
+rewrites: 0
+result Err: err!!(unify 'f [ 'X 'g [ 'Y ] ] = 'f [ 'Z 'Z ])
+==========================================
+Error: no parse for this term: unify 'f [ 'X 'g [ 'Y ] ] = 'f [ 'Z ]
+No successful parse for the input: 
+unify 'f [ 'X 'g [ 'Y ] ] = 'f [ 'Z ]
+reduce in UNIFY-OCH : err!!(unify 'f [ 'X 'g [ 'Y ] ] = 'f [ 'Z ])
+rewrites: 0
+result Err: err!!(unify 'f [ 'X 'g [ 'Y ] ] = 'f [ 'Z ])
+==========================================
+Error: no parse for this term: unify 'f [ 'Y 'g [ 'Y ] ] = 'f [ 'h [ 'Z ] 'Z ]
+No successful parse for the input: 
+unify 'f [ 'Y 'g [ 'Y ] ] = 'f [ 'h [ 'Z ] 'Z ]
+reduce in UNIFY-OCH : err!!(unify 'f [ 'Y 'g [ 'Y ] ] = 'f [ 'h [ 'Z ] 'Z ])
+rewrites: 0
+result Err: err!!(unify 'f [ 'Y 'g [ 'Y ] ] = 'f [ 'h [ 'Z ] 'Z ])
+==========================================
+Error: no parse for this term: unify 'f [ 'Y 'a [ nil ] ] = 'f [ 'g [ 'a [ nil ] ] 'Z ]
+No successful parse for the input: 
+unify 'f [ 'Y 'a [ nil ] ] = 'f [ 'g [ 'a [ nil ] ] 'Z ]
+reduce in UNIFY-OCH : err!!(unify 'f [ 'Y 'a [ nil ] ] = 'f [ 'g [ 'a [ nil ] ] 'Z ])
+rewrites: 0
+result Err: err!!(unify 'f [ 'Y 'a [ nil ] ] = 'f [ 'g [ 'a [ nil ] ] 'Z ])

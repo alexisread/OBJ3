@@ -1,0 +1,66 @@
+OBJ> 
+==========================================
+obj E1
+==========================================
+obj E1
+Warning: redefining module E1
+==========================================
+reduce in E1 : b
+rewrites: 0
+result S: b
+certificate: checked (0 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+obj INNER
+==========================================
+***> in deeper
+==========================================
+reduce in INNER : a
+rewrites: 0
+result S: a
+certificate: checked (0 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in INNER : a
+rewrites: 0
+result S: a
+certificate: checked (0 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in INNER : a
+rewrites: 0
+result S: a
+certificate: checked (0 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in INNER : a
+rewrites: 0
+result S: a
+certificate: checked (0 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in INNER : a
+rewrites: 0
+result S: a
+certificate: checked (0 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in INNER : a
+rewrites: 0
+result S: a
+certificate: checked (0 steps, 0 conditions, 0 trusted built-in equations)
+Error: unexpected input: badcommand
+==========================================
+reduce in INNER : a
+rewrites: 0
+result S: a
+certificate: checked (0 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+close
+Warning: no module open
+==========================================
+reduce in INNER : a
+rewrites: 0
+result S: a
+certificate: checked (0 steps, 0 conditions, 0 trusted built-in equations)
+Error: no such file or directory (error code: 2)
+  file: ./sub/nonesuch.obj
+==========================================
+reduce in INNER : a
+rewrites: 0
+result S: a
+certificate: checked (0 steps, 0 conditions, 0 trusted built-in equations)

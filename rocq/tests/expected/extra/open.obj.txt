@@ -1,0 +1,194 @@
+OBJ> 
+==========================================
+obj BASE
+==========================================
+reduce in BASE : f(6)
+  [41] f(6) ---> 6 * f(p 6)
+  [0] 6 ---> 6
+  [37] p 6 ---> 5
+  [41] f(5) ---> 5 * f(p 5)
+  [0] 5 ---> 5
+  [37] p 5 ---> 4
+  [41] f(4) ---> 4 * f(p 4)
+  [0] 4 ---> 4
+  [37] p 4 ---> 3
+  [41] f(3) ---> 3 * f(p 3)
+  [0] 3 ---> 3
+  [37] p 3 ---> 2
+  [41] f(2) ---> 2 * f(p 2)
+  [0] 2 ---> 2
+  [37] p 2 ---> 1
+  [41] f(1) ---> 1 * f(p 1)
+  [0] 1 ---> 1
+  [37] p 1 ---> 0
+  [40] f(0) ---> 1
+  [15] 1 * 1 ---> 1
+  [15] 2 * 1 ---> 2
+  [15] 3 * 2 ---> 6
+  [15] 4 * 6 ---> 24
+  [15] 5 * 24 ---> 120
+  [15] 6 * 120 ---> 720
+rewrites: 31
+result NzNat: 720
+certificate: checked (25 steps, 6 conditions, 18 trusted built-in equations)
+==========================================
+reduce in BASE : g(2 + 3,1 + 1)
+  [13] 2 + 3 ---> 5
+  [42] g(5,1 + 1) ---> 5
+rewrites: 2
+result NzNat: 5
+certificate: checked (2 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+reduce in BASE : h(2 + 3,1 + 1)
+  [13] 1 + 1 ---> 2
+rewrites: 1
+result Nat: h(2 + 3,2)
+certificate: checked (1 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+reduce in BASE : h(2 + 3,0 * 1)
+  [24] 0 * 1 ---> 0
+  [43] h(2 + 3,0) ---> 2 + 3
+  [13] 2 + 3 ---> 5
+rewrites: 3
+result NzNat: 5
+certificate: checked (3 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+reduce in BASE : big + big
+  [0] big ---> 3628800
+  [0] big ---> 3628800
+  [13] 3628800 + 3628800 ---> 7257600
+rewrites: 55
+result NzNat: 7257600
+certificate: checked (3 steps, 0 conditions, 3 trusted built-in equations)
+==========================================
+reduce in BASE : big
+  [0] big ---> 3628800
+rewrites: 1
+result NzNat: 3628800
+certificate: checked (1 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+reduce in BASE : 1 +++ 2 +++ 1 +++ 3 +++ 2
+  [46] 1 +++ 1 ---> 1
+  [46] 2 +++ 2 ---> 2
+rewrites: 2
+result Nat: 2 +++ 1 +++ 3
+certificate: checked (2 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in BASE : 1 && 1 && 2 && 1 && 1
+  [47] 1 && 1 ---> 1
+  [47] 1 && 1 ---> 1
+rewrites: 2
+result Nat: 1 && 2 && 1
+certificate: checked (2 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in BASE : k(5,0) + k(0,6)
+  [45] k(5,0) ---> 5 + 100
+  [13] 5 + 100 ---> 105
+  [45] k(0,6) ---> 6 + 100
+  [13] 6 + 100 ---> 106
+  [13] 105 + 106 ---> 211
+rewrites: 5
+result NzNat: 211
+certificate: checked (5 steps, 0 conditions, 3 trusted built-in equations)
+==========================================
+open 
+==========================================
+==========================================
+==========================================
+==========================================
+==========================================
+reduce in BASE : x + y
+  [48] x ---> f(3)
+  [41] f(3) ---> 3 * f(p 3)
+  [0] 3 ---> 3
+  [37] p 3 ---> 2
+  [41] f(2) ---> 2 * f(p 2)
+  [0] 2 ---> 2
+  [37] p 2 ---> 1
+  [41] f(1) ---> 1 * f(p 1)
+  [0] 1 ---> 1
+  [37] p 1 ---> 0
+  [40] f(0) ---> 1
+  [15] 1 * 1 ---> 1
+  [15] 2 * 1 ---> 2
+  [15] 3 * 2 ---> 6
+  [49] y ---> x + 1
+  [48] x ---> f(3)
+  [41] f(3) ---> 3 * f(p 3)
+  [0] 3 ---> 3
+  [37] p 3 ---> 2
+  [41] f(2) ---> 2 * f(p 2)
+  [0] 2 ---> 2
+  [37] p 2 ---> 1
+  [41] f(1) ---> 1 * f(p 1)
+  [0] 1 ---> 1
+  [37] p 1 ---> 0
+  [40] f(0) ---> 1
+  [15] 1 * 1 ---> 1
+  [15] 2 * 1 ---> 2
+  [15] 3 * 2 ---> 6
+  [13] 6 + 1 ---> 7
+  [13] 6 + 7 ---> 13
+rewrites: 37
+result NzNat: 13
+certificate: checked (31 steps, 6 conditions, 20 trusted built-in equations)
+==========================================
+reduce in BASE : f(3)
+  [41] f(3) ---> 3 * f(p 3)
+  [0] 3 ---> 3
+  [37] p 3 ---> 2
+  [41] f(2) ---> 2 * f(p 2)
+  [0] 2 ---> 2
+  [37] p 2 ---> 1
+  [41] f(1) ---> 1 * f(p 1)
+  [0] 1 ---> 1
+  [37] p 1 ---> 0
+  [40] f(0) ---> 1
+  [15] 1 * 1 ---> 1
+  [15] 2 * 1 ---> 2
+  [15] 3 * 2 ---> 6
+rewrites: 16
+result NzNat: 6
+certificate: checked (13 steps, 3 conditions, 9 trusted built-in equations)
+==========================================
+reduce in BASE : big
+  [0] big ---> 3628800
+rewrites: 53
+result NzNat: 3628800
+certificate: checked (1 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+==========================================
+==========================================
+reduce in BASE : extra
+  [51] extra ---> 42
+rewrites: 1
+result NzNat: 42
+certificate: checked (1 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+==========================================
+==========================================
+==========================================
+==========================================
+==========================================
+reduce in BASE : r p
+  [52] r p ---> n(q)
+rewrites: 1
+result New: n(q)
+certificate: checked (1 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in BASE : r p s
+  [52] r p ---> n(q)
+rewrites: 1
+result New: n(q) s
+certificate: checked (1 steps, 0 conditions, 0 trusted built-in equations)
+Error: unexpected input: bogus
+==========================================
+close
+==========================================
+Error: no parse for this term: extra
+unknown symbol: extra
+No successful parse for the input: 
+extra
+reduce in BASE : err!!(extra)
+rewrites: 0
+result Err: err!!(extra)

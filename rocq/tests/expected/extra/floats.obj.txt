@@ -1,0 +1,217 @@
+OBJ> 
+==========================================
+reduce in FLOAT : 1.5 + 2.25
+  [13] 1.5 + 2.25 ---> 3.75
+rewrites: 1
+result Float: 3.75
+certificate: checked (1 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+reduce in FLOAT : 0.1 + 0.2
+  [13] 0.1 + 0.2 ---> 0.3
+rewrites: 1
+result Float: 0.3
+certificate: checked (1 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+reduce in FLOAT : 1.0 / 3.0
+  [17] 1.0 / 3.0 ---> 0.333333
+rewrites: 1
+result Float: 0.333333
+certificate: checked (1 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+reduce in FLOAT : 2.0 / 3.0
+  [17] 2.0 / 3.0 ---> 0.666667
+rewrites: 1
+result Float: 0.666667
+certificate: checked (1 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+reduce in FLOAT : 1.0 / 0.0
+  [17] 1.0 / 0.0 ---> inf
+rewrites: 1
+result Float: inf
+certificate: checked (1 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+reduce in FLOAT : -1.0 / 0.0
+  [17] -1.0 / 0.0 ---> -inf
+rewrites: 1
+result Float: -inf
+certificate: checked (1 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+reduce in FLOAT : 0.0 / 0.0
+  [17] 0.0 / 0.0 ---> NaN
+rewrites: 1
+result Float: NaN
+certificate: checked (1 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+reduce in FLOAT : - 0.0
+  [14] - 0.0 ---> -0.0
+rewrites: 1
+result Float: -0.0
+certificate: checked (1 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+reduce in FLOAT : -3.75 * 2.0 - 0.5
+  [16] -3.75 * 2.0 ---> -7.5
+  [15] -7.5 - 0.5 ---> -8.0
+rewrites: 2
+result Float: -8.0
+certificate: checked (2 steps, 0 conditions, 2 trusted built-in equations)
+==========================================
+reduce in FLOAT : pi
+  [25] pi ---> 3.141593
+rewrites: 1
+result Float: 3.141593
+certificate: checked (1 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+reduce in FLOAT : sin(pi)
+  [25] pi ---> 3.141593
+  [22] sin(3.141593) ---> 0.0
+rewrites: 2
+result Float: 0.0
+certificate: checked (2 steps, 0 conditions, 2 trusted built-in equations)
+==========================================
+reduce in FLOAT : cos(pi)
+  [25] pi ---> 3.141593
+  [23] cos(3.141593) ---> -1.0
+rewrites: 2
+result Float: -1.0
+certificate: checked (2 steps, 0 conditions, 2 trusted built-in equations)
+==========================================
+reduce in FLOAT : atan(1.0) * 4.0
+  [24] atan(1.0) ---> 0.785398
+  [16] 0.785398 * 4.0 ---> 3.141593
+rewrites: 2
+result Float: 3.141593
+certificate: checked (2 steps, 0 conditions, 2 trusted built-in equations)
+==========================================
+reduce in FLOAT : exp(1.0)
+  [18] exp(1.0) ---> 2.718282
+rewrites: 1
+result Float: 2.718282
+certificate: checked (1 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+reduce in FLOAT : log(10.0)
+  [19] log(10.0) ---> 2.302585
+rewrites: 1
+result Float: 2.302585
+certificate: checked (1 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+reduce in FLOAT : log(0.0)
+  [19] log(0.0) ---> -inf
+rewrites: 1
+result Float: -inf
+certificate: checked (1 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+reduce in FLOAT : sqrt(2.0)
+  [20] sqrt(2.0) ---> 1.414214
+rewrites: 1
+result Float: 1.414214
+certificate: checked (1 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+reduce in FLOAT : sqrt(-2.0)
+  [20] sqrt(-2.0) ---> NaN
+rewrites: 1
+result Float: NaN
+certificate: checked (1 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+reduce in FLOAT : abs(-2.5)
+  [21] abs(-2.5) ---> 2.5
+rewrites: 1
+result Float: 2.5
+certificate: checked (1 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+reduce in FLOAT : exp(50.0)
+  [18] exp(50.0) ---> 5184705528587072045056.0
+rewrites: 1
+result Float: 5184705528587072045056.0
+certificate: checked (1 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+reduce in FLOAT : exp(1000.0)
+  [18] exp(1000.0) ---> inf
+rewrites: 1
+result Float: inf
+certificate: checked (1 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+reduce in FLOAT : 0.0
+rewrites: 0
+result Float: 0.0
+certificate: checked (0 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in FLOAT : 0.000002
+rewrites: 0
+result Float: 0.000002
+certificate: checked (0 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in FLOAT : 0.000003
+rewrites: 0
+result Float: 0.000003
+certificate: checked (0 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in FLOAT : 1.000001
+rewrites: 0
+result Float: 1.000001
+certificate: checked (0 steps, 0 conditions, 0 trusted built-in equations)
+==========================================
+reduce in FLOAT : 123456789.987654 * 1000000.0
+  [16] 123456789.987654 * 1000000.0 ---> 123456789987654.328125
+rewrites: 1
+result Float: 123456789987654.328125
+certificate: checked (1 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+reduce in FLOAT : 1.5 < 2.5 and 2.5 <= 2.5
+  [26] 1.5 < 2.5 ---> true
+  [27] 2.5 <= 2.5 ---> true
+  [10] true and true ---> true
+rewrites: 3
+result Bool: true
+certificate: checked (3 steps, 0 conditions, 2 trusted built-in equations)
+==========================================
+reduce in FLOAT : 1.5 > 2.5 or 2.5 >= 2.6
+  [28] 1.5 > 2.5 ---> false
+  [29] 2.5 >= 2.6 ---> false
+  [11] false or false ---> false
+rewrites: 3
+result Bool: false
+certificate: checked (3 steps, 0 conditions, 2 trusted built-in equations)
+==========================================
+reduce in FLOAT : 1.5 == 1.5
+  [2] 1.5 == 1.5 ---> true
+rewrites: 1
+result Bool: true
+certificate: checked (1 steps, 0 conditions, 1 trusted built-in equations)
+==========================================
+reduce in FLOAT : 0.0 == - 0.0
+  [14] - 0.0 ---> -0.0
+  [2] 0.0 == -0.0 ---> true
+rewrites: 2
+result Bool: true
+certificate: checked (2 steps, 0 conditions, 2 trusted built-in equations)
+==========================================
+reduce in FLOAT : 1.0 / 3.0 == 2.0 / 6.0
+  [17] 1.0 / 3.0 ---> 0.333333
+  [17] 2.0 / 6.0 ---> 0.333333
+  [2] 0.333333 == 0.333333 ---> true
+rewrites: 3
+result Bool: true
+certificate: checked (3 steps, 0 conditions, 3 trusted built-in equations)
+==========================================
+reduce in FLOAT : exp(1.0 / 3.0) * exp(2.0 / 3.0)
+  [17] 1.0 / 3.0 ---> 0.333333
+  [18] exp(0.333333) ---> 1.395612
+  [17] 2.0 / 3.0 ---> 0.666667
+  [18] exp(0.666667) ---> 1.947734
+  [16] 1.395612 * 1.947734 ---> 2.718282
+rewrites: 5
+result Float: 2.718282
+certificate: checked (5 steps, 0 conditions, 5 trusted built-in equations)
+==========================================
+Error: no parse for this term: 1.0e5
+unknown symbol: 1.0e5
+No successful parse for the input: 
+1.0e5
+reduce in FLOAT : err!!(1.0e5)
+rewrites: 0
+result Err: err!!(1.0e5)
+==========================================
+reduce in FLOAT : 5.0 rem 3.0
+rewrites: 0
+result Float: 5.0 rem 3.0
+certificate: checked (0 steps, 0 conditions, 0 trusted built-in equations)

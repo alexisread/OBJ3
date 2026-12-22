@@ -1,0 +1,13 @@
+OBJ> 
+==========================================
+obj PROPC
+==========================================
+obj FADD
+==========================================
+reduce in FADD : cout iff i1 and i2 or i1 and cin or i2 and cin
+rewrites: 40
+result Bool: true
+==========================================
+reduce in FADD : sout iff (not i1) and (not i2) and cin or (not i1) and i2 and not cin or i1 and (not i2) and not cin or i1 and i2 and cin
+rewrites: 233
+result Bool: true

@@ -1,0 +1,75 @@
+*** module expressions, instances, views, renaming
+obj LST[X :: TRIV] is
+  pr NAT .
+  sorts List NeList .
+  subsorts Elt < NeList < List .
+  op nil : -> List .
+  op __ : List List -> List [assoc id: nil] .
+  op __ : NeList List -> NeList [assoc id: nil] .
+  op head_ : NeList -> Elt [prec 5] .
+  op tail_ : NeList -> List [prec 5] .
+  op len_ : List -> Nat [prec 6] .
+  var E : Elt . var L : List .
+  eq head (E L) = E .
+  eq tail (E L) = L .
+  eq len nil = 0 .
+  eq len (E L) = 1 + len L .
+endo
+reduce in LST[NAT] : head (3 4 5) .
+reduce in LST[NAT] : len (3 4 5 6) .
+reduce tail (1 2 3) .
+reduce tail tail tail (1 2 3) .
+reduce head tail (1 2 3) .
+reduce head nil .
+reduce in LST[INT] * (op nil to empty, sort List to Seq) : tail (1 -2 3 empty) .
+reduce in (LST * (op len_ to size_))[NAT] : size (1 2 3) .
+make NATLIST is LST[NAT] endm
+reduce (1 2) (3 4) == 1 (2 3) 4 .
+reduce in LST[LST[NAT] * (sort List to NatList, op __ to _;_)] : len ((1 ; 2) (3 ; 4)) .
+th FUN is
+  sort Elt .
+  op f_ : Elt -> Elt [prec 3] .
+endth
+obj MAPPED[F :: FUN] is
+  ex LST[F] .
+  op map_ : List -> List [prec 8] .
+  var E : Elt . var L : List .
+  eq map nil = nil .
+  eq map (E L) = (f E) (map L) .
+endo
+reduce in MAPPED[(s_).NAT] : map (1 2 3) .
+in sub/bad-view-typed
+reduce in MAPPED[view to INT is var X : Elt . op f X to X * X + 1 . endv] : map (1 2 3) .
+view NEG from FUN to INT is
+  sort Elt to Int .
+  op f_ to -_ .
+endv
+reduce in MAPPED[NEG] : map (1 -2 0) .
+view BADV from FUN to INT is
+  op f_ to nonesuch_ .
+endv
+in sub/bad-view-op
+view BADS from FUN to INT is
+  sort Elt to Nonesuch .
+endv
+in sub/bad-view-sort
+obj USES is
+  sort Mine .
+  op a : -> Mine .
+  op b : -> Mine .
+  pr LST[Mine] .
+endo
+reduce head (b a) .
+in sub/bad-dfn
+obj D is
+  dfn NatSeq is LST[NAT] .
+  op rev : NatSeq -> NatSeq .
+  var N : Nat . var S : NatSeq .
+  eq rev(nil) = nil .
+  eq rev(N S) = rev(S) N .
+endo
+reduce rev(1 2 3 4) .
+reduce in LST : nil .
+in sub/bad-module
+in sub/bad-arity
+reduce in NAT + LST[INT] + QID : len ( 1 2 ) + 3 .

@@ -1,0 +1,86 @@
+OBJ> 
+==========================================
+***> Lesson 1. Trees that are also programs
+==========================================
+obj TREE
+==========================================
+***> The sort of a result says what kind of tree it is
+==========================================
+reduce in TREE : △
+rewrites: 0
+result Leaf: △
+==========================================
+reduce in TREE : △ △
+rewrites: 0
+result Stem: △ △
+==========================================
+reduce in TREE : (△ △) △
+rewrites: 0
+result Fork: (△ △) △
+==========================================
+reduce in TREE : (△ (△ △)) (△ △)
+rewrites: 0
+result Fork: (△ (△ △)) (△ △)
+==========================================
+***> One reduction for each rule
+==========================================
+reduce in TREE : ((△ △) (△ △)) △
+rewrites: 1
+result Stem: △ △
+==========================================
+reduce in TREE : ((△ (△ △)) △) △
+rewrites: 1
+result Fork: (△ △) (△ △)
+==========================================
+reduce in TREE : ((△ ((△ △) (△ △))) △) △
+rewrites: 1
+result Fork: (△ △) (△ △)
+==========================================
+obj COMBINATORS
+==========================================
+open COMBINATORS
+==========================================
+==========================================
+***> K keeps its first argument, I is the identity
+==========================================
+reduce in COMBINATORS : (K a) b
+rewrites: 2
+result Tree: a
+==========================================
+reduce in COMBINATORS : I a
+rewrites: 3
+result Tree: a
+==========================================
+***> D is the stem rule as a function; S is the classic combinator
+==========================================
+reduce in COMBINATORS : ((D a) b) c
+rewrites: 4
+result Tree: (b c) (a c)
+==========================================
+reduce in COMBINATORS : ((S a) b) c
+rewrites: 20
+result Tree: (a c) (b c)
+==========================================
+reduce in COMBINATORS : ((S a) b) c == (a c) (b c)
+rewrites: 21
+result Bool: true
+==========================================
+***> S K K does what I does, for every a ...
+==========================================
+reduce in COMBINATORS : ((S K) K) a == a
+rewrites: 24
+result Bool: true
+==========================================
+***> ... yet it is a different tree. Lesson 4 makes use of that.
+==========================================
+reduce in COMBINATORS : (S K) K == I
+rewrites: 23
+result Bool: false
+==========================================
+***> An unknown first branch: no rule applies, so nothing happens
+==========================================
+reduce in COMBINATORS : ((△ a) b) c
+rewrites: 0
+result Tree: ((△ a) b) c
+==========================================
+close

@@ -1,0 +1,53 @@
+OBJ> 
+==========================================
+***> Lesson 5. A program that runs programs
+==========================================
+obj TREE
+==========================================
+obj COMBINATORS
+==========================================
+obj NUMERALS
+==========================================
+obj QUERIES
+==========================================
+obj ABSTRACTION
+==========================================
+obj RECURSION
+==========================================
+obj INTENSIONAL
+==========================================
+obj LAZY-TREE
+==========================================
+***> K throws ω ω away before it can start
+==========================================
+reduce in LAZY-TREE : (K △) (ω ω)
+rewrites: 2
+result Leaf: △
+==========================================
+obj EVALUATOR
+==========================================
+***> bf f x gives the same answer as f x
+==========================================
+reduce in EVALUATOR : (bf I) △
+rewrites: 34879
+result Leaf: △
+==========================================
+reduce in EVALUATOR : (bf ((bf K) △)) K
+rewrites: 142
+result Leaf: △
+==========================================
+reduce in EVALUATOR : val((bf ((bf plus) num(2))) num(3))
+rewrites: 34814
+result NzNat: 5
+==========================================
+***> bf is a finished program, so size can measure it
+==========================================
+reduce in EVALUATOR : val(size bf)
+rewrites: 370716
+result NzNat: 534
+==========================================
+***> And bf can run bf, while it is running I
+==========================================
+reduce in EVALUATOR : (bf ((bf bf) I)) △
+rewrites: 62021
+result Leaf: △

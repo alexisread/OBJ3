@@ -1,0 +1,167 @@
+OBJ> 
+==========================================
+***> Lesson 2. Logic, pairs and numbers
+==========================================
+obj TREE
+==========================================
+obj COMBINATORS
+==========================================
+obj NUMERALS
+==========================================
+obj QUERIES
+==========================================
+obj ABSTRACTION
+==========================================
+obj RECURSION
+==========================================
+obj INTENSIONAL
+==========================================
+obj LOGIC
+==========================================
+open LOGIC
+==========================================
+==========================================
+***> K chooses a, KI chooses b
+==========================================
+reduce in LOGIC : (K a) b
+rewrites: 2
+result Tree: a
+==========================================
+reduce in LOGIC : (KI a) b
+rewrites: 4
+result Tree: b
+==========================================
+***> A truth table with y left unknown covers two rows at once
+==========================================
+reduce in LOGIC : (conj K) y
+rewrites: 9
+result Tree: y
+==========================================
+reduce in LOGIC : (conj KI) y == KI
+rewrites: 13
+result Bool: true
+==========================================
+reduce in LOGIC : (disj K) y == K
+rewrites: 14
+result Bool: true
+==========================================
+reduce in LOGIC : (disj KI) y
+rewrites: 14
+result Tree: y
+==========================================
+reduce in LOGIC : (impl K) y
+rewrites: 9
+result Tree: y
+==========================================
+reduce in LOGIC : (impl KI) y == K
+rewrites: 13
+result Bool: true
+==========================================
+reduce in LOGIC : neg K == KI
+rewrites: 19
+result Bool: true
+==========================================
+reduce in LOGIC : neg KI == K
+rewrites: 21
+result Bool: true
+==========================================
+reduce in LOGIC : (iff K) y
+rewrites: 16
+result Tree: y
+==========================================
+reduce in LOGIC : (iff KI) K == KI
+rewrites: 26
+result Bool: true
+==========================================
+reduce in LOGIC : (iff KI) KI == K
+rewrites: 28
+result Bool: true
+==========================================
+close
+==========================================
+open COMBINATORS
+==========================================
+==========================================
+==========================================
+==========================================
+==========================================
+==========================================
+***> Take a pair apart
+==========================================
+reduce in COMBINATORS : first((△ a) b)
+rewrites: 4
+result Tree: a
+==========================================
+reduce in COMBINATORS : second((△ a) b)
+rewrites: 6
+result Tree: b
+==========================================
+close
+==========================================
+obj ARITHMETIC
+==========================================
+***> The number 3 is a tree
+==========================================
+reduce in ARITHMETIC : num(3)
+rewrites: 7
+result Fork: (△ △) ((△ △) ((△ △) △))
+==========================================
+reduce in ARITHMETIC : val(K (K (K △)))
+rewrites: 10
+result NzNat: 3
+==========================================
+open ARITHMETIC
+==========================================
+==========================================
+***> These hold for every n, not just for examples
+==========================================
+reduce in ARITHMETIC : isZero △ == K
+rewrites: 17
+result Bool: true
+==========================================
+reduce in ARITHMETIC : isZero (K n) == KI
+rewrites: 20
+result Bool: true
+==========================================
+reduce in ARITHMETIC : pred △
+rewrites: 12
+result Leaf: △
+==========================================
+reduce in ARITHMETIC : pred (K n)
+rewrites: 16
+result Tree: n
+==========================================
+close
+==========================================
+open QUERIES
+==========================================
+==========================================
+***> isLeaf answers for a leaf, any stem and any fork
+==========================================
+reduce in QUERIES : isLeaf △ == K
+rewrites: 34
+result Bool: true
+==========================================
+reduce in QUERIES : isLeaf (△ p) == KI
+rewrites: 35
+result Bool: true
+==========================================
+reduce in QUERIES : isLeaf ((△ p) q) == KI
+rewrites: 36
+result Bool: true
+==========================================
+***> isStem and isFork
+==========================================
+reduce in QUERIES : isStem (△ p) == K
+rewrites: 37
+result Bool: true
+==========================================
+reduce in QUERIES : isStem ((△ p) q) == KI
+rewrites: 36
+result Bool: true
+==========================================
+reduce in QUERIES : isFork ((△ p) q) == K
+rewrites: 36
+result Bool: true
+==========================================
+close

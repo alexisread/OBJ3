@@ -1,0 +1,2 @@
+reduce in MAPPED[BADS] : map (1 2) .
+red not-reached .

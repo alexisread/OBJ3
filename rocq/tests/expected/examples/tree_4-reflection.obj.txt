@@ -1,0 +1,120 @@
+OBJ> 
+==========================================
+***> Lesson 4. Programs that read programs
+==========================================
+obj TREE
+==========================================
+obj COMBINATORS
+==========================================
+obj NUMERALS
+==========================================
+obj QUERIES
+==========================================
+obj ABSTRACTION
+==========================================
+obj RECURSION
+==========================================
+obj INTENSIONAL
+==========================================
+***> size counts the nodes of any program, itself included
+==========================================
+reduce in INTENSIONAL : val(size △)
+rewrites: 45773
+result NzNat: 1
+==========================================
+reduce in INTENSIONAL : val(size K)
+rewrites: 192
+result NzNat: 2
+==========================================
+reduce in INTENSIONAL : val(size plus)
+rewrites: 49585
+result NzNat: 156
+==========================================
+reduce in INTENSIONAL : val(size size)
+rewrites: 359705
+result NzNat: 524
+==========================================
+***> equal compares the trees, not the behaviour
+==========================================
+reduce in INTENSIONAL : (equal I) I == K
+rewrites: 167807
+result Bool: true
+==========================================
+reduce in INTENSIONAL : (equal I) ((S K) K) == KI
+rewrites: 1361
+result Bool: true
+==========================================
+***> It works on every program, and it is a program
+==========================================
+reduce in INTENSIONAL : (equal equal) equal == K
+rewrites: 329698
+result Bool: true
+==========================================
+reduce in INTENSIONAL : (equal plus) size == KI
+rewrites: 40545
+result Bool: true
+==========================================
+open INTENSIONAL
+==========================================
+==========================================
+***> g acts the same; the tag and g both come back
+==========================================
+reduce in INTENSIONAL : tag(c,g) a
+rewrites: 9
+result Tree: g a
+==========================================
+reduce in INTENSIONAL : getTag tag(c,g)
+rewrites: 399
+result Tree: c
+==========================================
+reduce in INTENSIONAL : untag tag(c,g)
+rewrites: 1072
+result Tree: g
+==========================================
+close
+==========================================
+open INTENSIONAL
+==========================================
+==========================================
+***> equal on a leaf, two stems, two forks
+==========================================
+reduce in INTENSIONAL : (equal △) p == isLeaf p
+rewrites: 166610
+result Bool: true
+==========================================
+reduce in INTENSIONAL : (equal (△ p)) (△ q) == (equal p) q
+rewrites: 349
+result Bool: true
+==========================================
+reduce in INTENSIONAL : (equal ((△ p) q)) ((△ r) s) == (((equal p) r) ((equal q) s)) KI
+rewrites: 812
+result Bool: true
+==========================================
+close
+==========================================
+obj SAME
+==========================================
+open SAME
+==========================================
+==========================================
+***> leaf: the base case
+==========================================
+reduce in SAME : (same △) △ == K
+rewrites: 35
+result Bool: true
+==========================================
+***> Suppose it holds for the smaller programs p and q ...
+==========================================
+==========================================
+==========================================
+***> ... then it holds for the stem and the fork built from them
+==========================================
+reduce in SAME : (same (△ p)) (△ p) == K
+rewrites: 5
+result Bool: true
+==========================================
+reduce in SAME : (same ((△ p) q)) ((△ p) q) == K
+rewrites: 9
+result Bool: true
+==========================================
+close

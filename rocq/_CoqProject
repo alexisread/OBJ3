@@ -1,0 +1,15 @@
+-Q theories Obj3
+theories/Util.v
+theories/Core/Basic.v
+theories/Core/Match.v
+theories/Core/Rewrite.v
+theories/Front/Lexer.v
+theories/Front/Float.v
+theories/Front/Print.v
+theories/Front/Parser.v
+theories/Front/Builtins.v
+theories/Front/Module.v
+theories/Front/Top.v
+theories/Cert/Logic.v
+theories/Cert/Export.v
+theories/Front/Commands.v
