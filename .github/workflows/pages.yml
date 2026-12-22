@@ -1,4 +1,4 @@
-name: Deploy OBJ3 Rocq live editor
+name: Build OBJ3 Rocq live editor
 on:
   push:
     branches: [live-editor]
@@ -8,8 +8,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: obj3-pages
-  cancel-in-progress: false
+  group: obj3-editor-build
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -37,16 +37,3 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-24.04
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4

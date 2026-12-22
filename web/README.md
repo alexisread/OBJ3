@@ -7,7 +7,7 @@ The worker runs the extracted interpreter locally using Wasm GC. Edits
 rerun the document from the prelude. The browser records up to 256 steps
 per trace, displays up to 100, and skips certification on overflow.
 
-The Pages workflow builds on pushes to `live-editor`. The regression test
+Pushes to `live-editor` trigger the build. The Pages workflow on `master` publishes the successful build artifact. The regression test
 compares result lines with the recorded examples before upload.
 
 ## Optional Lean build
