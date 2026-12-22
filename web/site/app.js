@@ -19,7 +19,7 @@ function fillPicker() {
   const opt = (n) => `<option value="${esc(n)}">${esc(n.split("/").pop())}${library.has(n) && saved(n) != null ? " (edited)" : ""}</option>`;
   const group = (label, ns) => (ns.length ? `<optgroup label="${label}">${ns.map(opt).join("")}</optgroup>` : "");
   const names = [...library.keys()], full = names.filter((n) => !PARTIAL.includes(n));
-  $("#file").innerHTML = group("Start here", ["welcome"]) + group("Tree calculus", full.filter((n) => n.startsWith("tree/"))) + group("Yours", scratch()) +
+  $("#file").innerHTML = group("Start here", ["welcome"]) + group("Design examples", full.filter((n) => n.startsWith("design/"))) + group("Tree calculus", full.filter((n) => n.startsWith("tree/"))) + group("Yours", scratch()) +
     group("Library", full.filter((n) => n.startsWith("lib/"))) + group("Proofs", full.filter((n) => n.startsWith("proofs/"))) +
     group("Larger programs", full.filter((n) => n.startsWith("large/"))) + group("Partly supported", PARTIAL.filter((n) => library.has(n)));
   $("#file").value = file;

@@ -1,0 +1,120 @@
+***> Retry-safe requests: theories as semantic interfaces
+***
+*** A request to a distributed system may arrive more than once.
+*** Can we reason about retries without choosing an implementation?
+***
+*** 1. An interface tells us which operations exist.
+***    Like an OCaml module signature, UPDATE specifies types,
+***    but says nothing about the behavior of apply.
+
+th UPDATE is
+  sorts Request State .
+  op apply : Request State -> State .
+endth
+
+*** 2. A theory can strengthen that interface with an equation.
+***    Idempotence means that applying the SAME request again
+***    has no additional effect on the resulting state.
+
+th RETRY-SAFE is
+  using UPDATE .
+
+  var R : Request .
+  var S : State .
+
+  eq apply(R, apply(R, S)) = apply(R, S) .
+endth
+
+*** 3. Write a program against the theory, not an implementation.
+***    DELIVERY works with any interpretation of RETRY-SAFE.
+
+obj DELIVERY[U :: RETRY-SAFE] is
+  ops once twice : Request State -> State .
+
+  var R : Request .
+  var S : State .
+
+  eq once(R, S) = apply(R, S) .
+  eq twice(R, S) = apply(R, apply(R, S)) .
+endo
+
+***> Reason before implementing
+*** r and s are arbitrary constants. No implementation is needed.
+*** Select the reduction to see how the idempotence axiom is used.
+*** The conclusion is conditional on the axioms of RETRY-SAFE.
+
+open DELIVERY .
+  op r : -> Request .
+  op s : -> State .
+
+  reduce twice(r, s) == once(r, s) .
+close
+
+*** Expected: true.
+***
+*** 4. Now implement two operations with identical signatures.
+***    One assigns an amount; the other adds it to a counter.
+
+obj COUNTER is
+  protecting INT .
+
+  sorts Amount Counter .
+
+  op amount : Int -> Amount .
+  op counter : Int -> Counter .
+
+  op assign : Amount Counter -> Counter .
+  op add : Amount Counter -> Counter .
+
+  vars M N : Int .
+
+  eq assign(amount(N), counter(M)) =
+     counter(N) .
+
+  eq add(amount(N), counter(M)) =
+     counter(M + N) .
+endo
+
+*** 5. A view interprets the theory in a concrete module.
+***    It maps both sorts and operations. A mathematically valid
+***    view must also preserve the theory's equations.
+***    OBJ3 does not automatically prove this obligation.
+
+view ASSIGNMENT from RETRY-SAFE to COUNTER is
+  sort Request to Amount .
+  sort State to Counter .
+  op apply to assign .
+endv
+
+***> Assignment: retrying should leave the same state.
+reduce in DELIVERY[ASSIGNMENT] :
+  twice(amount(5), counter(10)) .
+
+*** Expected: counter(5).
+***
+*** 6. Deliberately declare an INVALID view. Addition has the
+***    right signature but does not satisfy the idempotence axiom.
+***    Accepting its declaration is not a proof of its validity.
+
+view ADDITION from RETRY-SAFE to COUNTER is
+  sort Request to Amount .
+  sort State to Counter .
+  op apply to add .
+endv
+
+***> Addition: retrying changes the state again.
+reduce in DELIVERY[ADDITION] :
+  twice(amount(5), counter(10)) .
+
+*** Expected: counter(20), rather than counter(15) after one
+*** delivery. This is a counterexample to the view's obligation.
+***
+*** A checked reduction certificate does not by itself establish
+*** that a view satisfies every equation of its source theory.
+***
+*** Experiment: what if DIFFERENT requests can arrive out of
+*** order? Assignment is idempotent, but different assignments
+*** need not commute. What additional equation would be needed?
+***
+*** Further reading: Introducing OBJ, sections 4.1 (Theories),
+*** 4.3 (Views), and 4.6 (Top-Down Development).
