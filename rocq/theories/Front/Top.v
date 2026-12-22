@@ -577,36 +577,36 @@ Fixpoint read_attrs_go (fuel : nat) (a : Attrs) : TopM Attrs :=
       match o with
       | None => ret a
       | Some t =>
-          let is := str_mem t in
+          let is_tok := str_mem t in
           let go := read_attrs_go fuel in
-          if is ["]"] then ret a
-          else if is ["assoc"; "associative"] then go (a_flags a true false false false false)
-          else if is ["comm"; "commutative"] then go (a_flags a false true false false false)
-          else if is ["idem"; "idempotent"] then go (a_flags a false false true false false)
-          else if is ["memo"] then go (a_flags a false false false true false)
-          else if is ["ctor"; "constr"; "intrinsic"] then go a
-          else if is ["id:"; "identity:"; "idr:"; "identity-rules:"] then
+          if is_tok ["]"] then ret a
+          else if is_tok ["assoc"; "associative"] then go (a_flags a true false false false false)
+          else if is_tok ["comm"; "commutative"] then go (a_flags a false true false false false)
+          else if is_tok ["idem"; "idempotent"] then go (a_flags a false false true false false)
+          else if is_tok ["memo"] then go (a_flags a false false false true false)
+          else if is_tok ["ctor"; "constr"; "intrinsic"] then go a
+          else if is_tok ["id:"; "identity:"; "idr:"; "identity-rules:"] then
             let* x := next_tok in
             let* item := match x with
                          | Some x => if String.eqb x "(" then read_group else ret [x]
                          | None => ret []
                          end in
-            go (a_set_id a (Some item) (is ["idr:"; "identity-rules:"]))
-          else if is ["prec"; "precedence"] then
+            go (a_set_id a (Some item) (is_tok ["idr:"; "identity-rules:"]))
+          else if is_tok ["prec"; "precedence"] then
             let* n := next_tok in
             go (match n with
                 | Some n => a_set_syntax a (option_map N.to_nat (parse_N n)) (a_gather a) (a_strat a)
                 | None => a
                 end)
-          else if is ["gather"; "gathering"] then
+          else if is_tok ["gather"; "gathering"] then
             expect_tok "(" ;;
             let* g := read_group in go (a_set_syntax a (a_prec a) (Some g) (a_strat a))
-          else if is ["strat"; "strategy"] then
+          else if is_tok ["strat"; "strategy"] then
             expect_tok "(" ;;
             let* g := read_group in go (a_set_syntax a (a_prec a) (a_gather a) (Some (strat_of g)))
-          else if is ["("] then
+          else if is_tok ["("] then
             let* g := read_group in go (a_set_syntax a (a_prec a) (a_gather a) (Some (strat_of g)))
-          else if is ["poly"; "polymorphic"] then
+          else if is_tok ["poly"; "polymorphic"] then
             skip_tok ;;   (* the Lisp resolver name *)
             go (a_flags a false false false false true)
           else match parse_Z t with

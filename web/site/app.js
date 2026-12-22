@@ -1,4 +1,5 @@
 {
+const rocq = document.body.dataset.engine === "rocq";
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
 const store = {
@@ -37,7 +38,7 @@ function boot() {
   worker.onmessage = onWorker;
   worker.onerror = (e) => { status("The interpreter failed to load"); console.error(e.message); };
   const files = [...library.keys(), ...scratch()].map((name) => ({ name, text: textOf(name) }));
-  worker.postMessage({ type: "init", wasm: wasm.slice(0), prelude, files });
+  worker.postMessage({ type: "init", wasm: rocq ? null : wasm.slice(0), prelude, files });
 }
 
 function run() {
@@ -53,6 +54,7 @@ function run() {
 }
 
 function onWorker({ data }) {
+  if (data.type === "fatal") { running = false; status(data.text); return; }
   if (data.type === "ready") {
     ready = true;
     beat = performance.now();
@@ -278,7 +280,7 @@ const stepPicture = (s, i) => {
   return a && b && count(a) <= 16 && count(b) <= 16 ? `<div class="trees small">${drawTree(a, "Before")}<span class="to">⟶</span>${drawTree(b, "After")}</div>` : "";
 };
 
-const certLine = (c) => (c.ok === true ? `<span class="ok">certificate checked</span>${c.memo ? `, trusting ${plural(c.memo, "stored value")}` : ""}` : c.ok === false ? `<span class="bad">certificate rejected</span>` : `<span class="warn">not certified: ${esc(c.why)}</span>`);
+const certLine = (c) => (c.ok === true ? `<span class="ok">certificate checked</span>${c.trusted ? ", " + plural(c.trusted, "trusted equation") : ""}${c.memo ? `, trusting ${plural(c.memo, "stored value")}` : ""}` : c.ok === false ? `<span class="bad">certificate rejected</span>` : `<span class="warn">not certified: ${esc(c.why)}</span>`);
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 const kinds = {
   reduce(e) {
@@ -383,7 +385,7 @@ async function start(d) {
     const head = d?.head ?? firstReduce();
     view.dispatch({ selection: { anchor: Math.min(head, view.state.doc.length) } });
     fillPicker();
-    wasm = await bytes("engine/obj3.wasm", "Loading interpreter…");
+    wasm = rocq ? true : await bytes("engine/obj3.wasm", "Loading interpreter…");
     status("Starting…"); boot(); run();
   } catch (e) { console.error(e); status("Could not load the interpreter. Reload to try again."); }
 }

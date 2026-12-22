@@ -672,54 +672,54 @@ Section Elab.
   (** One module item (also used at top level for an open module). *)
   Definition elab_item (m0 : Module_) (tok : Token) : TopM Module_ :=
     let t := t_text tok in
-    let is := str_mem t in
-    let* m := if is bool_words then ensure_bool m0 else ret m0 in
+    let is_tok := str_mem t in
+    let* m := if is_tok bool_words then ensure_bool m0 else ret m0 in
     let* env := get_env in
     skip_tok ;;
     let* sc := get_scope in
     set_scope {| sc_alias := sc_alias sc; sc_params := sc_params sc; sc_mod := Some m |} ;;
-    if is import_words then
+    if is_tok import_words then
       let* me := read_until_dot in
       let* imp := eval_modexp me in
       import_into m imp t
-    else if is ["sort"; "sorts"] then
+    else if is_tok ["sort"; "sorts"] then
       let* names := read_until_dot in elab_sorts m names
-    else if is ["psort"; "principal-sort"] then
+    else if is_tok ["psort"; "principal-sort"] then
       let* names := read_until_dot in
       match names with
       | n :: _ => let* s := find_sort m n in ret (with_principal m s)
       | [] => ret m
       end
-    else if is ["bsort"] then
+    else if is_tok ["bsort"] then
       let* n := next_tok in
       match n with Some n => elab_bsort m n | None => ret m end
-    else if is ["subsort"; "subsorts"] then
+    else if is_tok ["subsort"; "subsorts"] then
       let* toks := read_until_dot in
       let* groups := mapM (mapM (need_sort m)) (split_top toks "<") in
       let pair_eqb '(a, b) '(a', b') := Nat.eqb a a' && Nat.eqb b b' in
       let* env := get_env in
       ret (refresh env (with_sorts m (m_sorts m) (add_new pair_eqb (m_subs m) (sub_pairs groups))))
-    else if is ["op"; "ops"] then elab_op m (is ["ops"])
-    else if is ["var"; "vars"] then
+    else if is_tok ["op"; "ops"] then elab_op m (is_tok ["ops"])
+    else if is_tok ["var"; "vars"] then
       let* names := read_until [":"] in
       expect_tok ":" ;;
       let* st := read_until_dot in
       let* s := need_sort m (tok_str st) in
       ret (with_vars m (add_vars (m_vars m) (map (fun n => (n, s)) names)))
-    else if is ["let"] then elab_let m env
-    else if is ["eq"; "cq"; "ceq"] then elab_eq m env (negb (is ["eq"]))
-    else if is ["bq"; "beq"; "cbq"; "cbeq"] then elab_bq m env
-    else if is ["["] then
+    else if is_tok ["let"] then elab_let m env
+    else if is_tok ["eq"; "cq"; "ceq"] then elab_eq m env (negb (is_tok ["eq"]))
+    else if is_tok ["bq"; "beq"; "cbq"; "cbeq"] then elab_bq m env
+    else if is_tok ["["] then
       let* lbl := read_until ["]"] in
       expect_tok "]" ;;
       modify (fun s => with_labels s lbl (s_next_uid s)) ;; ret m
-    else if is ["---"; "***"] then skip_comment tok ;; ret m
-    else if is ["--->"; "***>"] then
+    else if is_tok ["---"; "***"] then skip_comment tok ;; ret m
+    else if is_tok ["--->"; "***>"] then
       let* txt := skip_comment tok in out (t ++ txt) ;; ret m
-    else if is ["ev"; "eval"] then skip_sexp ;; ret m
-    else if is ["parse"] then read_until_dot ;; ret m
-    else if is ["."] then ret m
-    else if is ["vars-of"] then
+    else if is_tok ["ev"; "eval"] then skip_sexp ;; ret m
+    else if is_tok ["parse"] then read_until_dot ;; ret m
+    else if is_tok ["."] then ret m
+    else if is_tok ["vars-of"] then
       let* me := read_until_dot in
       let* srcs := match me with
         | [] => let* s := get in
@@ -727,8 +727,8 @@ Section Elab.
         | _ => let* src := eval_modexp me in ret [src]
         end in
       ret (with_vars m (fold_left (fun vs src => add_vars vs (SM.elements (m_vars src))) srcs (m_vars m)))
-    else if is ["op-as"] then elab_op_as m
-    else if is ["dfn"; "define"] then
+    else if is_tok ["op-as"] then elab_op_as m
+    else if is_tok ["dfn"; "define"] then
       (* [dfn NAME is MODEXP .]: protecting MODEXP * (sort principal to NAME) *)
       let* nm := next_tok in
       match nm with None => ret m | Some nm =>
@@ -743,7 +743,7 @@ Section Elab.
           import_into m ren "protecting"
       end
       end
-    else if is ["as"] then
+    else if is_tok ["as"] then
       read_until_dot ;; out ("Warning: '" ++ t ++ "' not supported yet (ignored)") ;; ret m
     else throw ("unexpected token in module: " ++ t).
 
@@ -901,6 +901,7 @@ Definition show_length {A} (l : list A) : string := show_nat (List.length l).
 
 (** Export the recorded steps, run the checker and report. *)
 Definition certificate_line (c : Ctx) (start result : Term) (st : RState) : string :=
+  if rs_overflow st then "certificate: skipped (trace limit)" else
   let n := fold_left (fun n cr => n + N.of_nat (List.length (cr_steps cr)))%N (rs_conds st) (rs_nsteps st) in
   if (cert_max <? n)%N then "certificate: skipped (" ++ show_N n ++ " steps)" else
   match export_cert c start result st with
@@ -1054,40 +1055,40 @@ Definition close_module : TopM unit :=
 (** Execute one command; the result says whether to go on with this file. *)
 Definition command (read : ReadFile) (tok : Token) : TopM bool :=
   let t := t_text tok in
-  let is := str_mem t in
+  let is_tok := str_mem t in
   let skip_dot := skip_tok ;; read_until_dot ;; ret true in
-  (if is memo_safe then ret tt else modify (fun s => with_memo s (SM.empty _))) ;;
-  if is ["obj"; "object"] then skip_tok ;; define_module "obj" ;; ret true
-  else if is ["th"; "theory"] then skip_tok ;; define_module "th" ;; ret true
-  else if is ["view"] then skip_tok ;; define_view ;; ret true
-  else if is ["make"] then skip_tok ;; make_module ;; ret true
-  else if is ["reduce"; "red"] then skip_tok ;; do_reduce ;; ret true
-  else if is ["open"; "openr"] then skip_tok ;; open_module (is ["openr"]) ;; ret true
-  else if is ["close"] then skip_tok ;; close_module ;; ret true
-  else if is ["in"; "input"] then
+  (if is_tok memo_safe then ret tt else modify (fun s => with_memo s (SM.empty _))) ;;
+  if is_tok ["obj"; "object"] then skip_tok ;; define_module "obj" ;; ret true
+  else if is_tok ["th"; "theory"] then skip_tok ;; define_module "th" ;; ret true
+  else if is_tok ["view"] then skip_tok ;; define_view ;; ret true
+  else if is_tok ["make"] then skip_tok ;; make_module ;; ret true
+  else if is_tok ["reduce"; "red"] then skip_tok ;; do_reduce ;; ret true
+  else if is_tok ["open"; "openr"] then skip_tok ;; open_module (is_tok ["openr"]) ;; ret true
+  else if is_tok ["close"] then skip_tok ;; close_module ;; ret true
+  else if is_tok ["in"; "input"] then
     skip_tok ;; let* path := read_line_rest tok in start_file read path ;; ret true
-  else if is ["q"; "quit"; "eof"] then ret false
-  else if is ["---"; "***"] then skip_tok ;; skip_comment tok ;; ret true
-  else if is ["--->"; "***>"] then
+  else if is_tok ["q"; "quit"; "eof"] then ret false
+  else if is_tok ["---"; "***"] then skip_tok ;; skip_comment tok ;; ret true
+  else if is_tok ["--->"; "***>"] then
     skip_tok ;; let* txt := skip_comment tok in out rule_line ;; out (t ++ txt) ;; ret true
-  else if is ["ev"; "eval"; "evq"; "eval-quiet"] then skip_tok ;; skip_sexp ;; ret true
-  else if is ["select"] then
+  else if is_tok ["ev"; "eval"; "evq"; "eval-quiet"] then skip_tok ;; skip_sexp ;; ret true
+  else if is_tok ["select"] then
     skip_tok ;;
     let* me := read_until_dot in
     let* m := eval_modexp me in
     modify (fun s => with_cur s (Some (m_name m))) ;; ret true
-  else if is ["show"; "sh"; "set"; "do"; "compile"; "run"; "call-that"; "test"; "parse"] then skip_dot
-  else if is ["start"; "apply"] then
+  else if is_tok ["show"; "sh"; "set"; "do"; "compile"; "run"; "call-that"; "test"; "parse"] then skip_dot
+  else if is_tok ["start"; "apply"] then
     skip_dot ;;
     out rule_line ;;
     out (t ++ ": proof-score commands are not supported yet") ;; ret true
-  else if is ["."] then skip_tok ;; ret true
-  else if is ["rl"; "red-loop"; "cd"; "ls"; "pwd"] then skip_tok ;; read_line_rest tok ;; ret true
+  else if is_tok ["."] then skip_tok ;; ret true
+  else if is_tok ["rl"; "red-loop"; "cd"; "ls"; "pwd"] then skip_tok ;; read_line_rest tok ;; ret true
   else
     let* s := get in
     match s_open s with
     | Some m =>
-        if is open_items then
+        if is_tok open_items then
           out rule_line ;;
           let* m := elab_item eval_modexp m tok in
           modify (fun s => with_open s (Some (refresh (s_env s) m)) (s_open_name s)) ;; ret true

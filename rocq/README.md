@@ -1,10 +1,8 @@
 # OBJ3 in Rocq
 
 A port of the OBJ3 interpreter to Rocq, made from the Lean 4 port in
-`../lean` and equivalent to it: both print the same transcripts, rewrite
-traces and certificate results. The interpreter is a pure Gallina function,
-extracted to OCaml. The browser editor in `../web` still uses the Lean port;
-its entry points are not ported.
+`../lean` with recorded Lean transcripts for regression testing. The interpreter is a pure Gallina function,
+extracted to OCaml. The optional browser build reuses the CodeMirror editor in `../web`. The original Lean build remains separate.
 
 ## Building and running
 
@@ -78,3 +76,35 @@ interpreter `nat` is only used for ids, positions, precedences and fuel.
 To record transcripts again after a change to the Lean port, run its binary
 the same way: `OBJ3=PATH/TO/lean/obj3 tests/run.sh` leaves its output in
 `tests/out`.
+
+## Browser build
+
+From `rocq/`, run:
+
+    make wasm-test
+    python3 -m http.server 8000 --directory _build/site
+
+Open http://localhost:8000/ in a modern browser supporting Wasm GC.
+Use `make wasm` to skip the Node regression run. Serve the entire site directory
+with .wasm served as application/wasm. No server-side interpreter is required.
+
+Tested with Rocq 9.3.1, Stdlib 9.2, OCaml 5.5.2, Zarith 1.14,
+wasm_of_ocaml 6.5.0, Binaryen 133, Node 24 and Chromium. Also requires
+make, curl, Python 3 and npm. The original dev container does not supply
+all of these tools. The build downloads checksum-checked Jane Street
+zarith_stubs_js runtime files and uses the existing npm lockfile.
+
+The browser adapter supplies a virtual file system and keeps the prelude
+state. It reruns the document after edits. Each command returns the
+interpreter transcript and UTF-8 offsets to a worker. The worker decodes
+the printed output for the existing editor. Trace labels are rule numbers
+or names. Detailed module summaries, proof substitutions and incremental
+command snapshots are not implemented. Included output is attached to
+the including command. The Node test compares result lines in order
+against the recorded Lean examples and checks a rational certificate.
+This is not a proof of equivalence or a comparison of full traces.
+
+The browser extraction caps recorded rewrite history at 256 steps per
+trace to bound memory on the tree lessons. The UI shows up to 100.
+Truncated traces skip certification. The reduction budget is unchanged.
+The checker still trusts built-ins and memoized results and erases sorts.
