@@ -1,0 +1,52 @@
+name: Deploy OBJ3 Rocq live editor
+on:
+  push:
+    branches: [live-editor]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: obj3-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container: debian:sid
+    steps:
+      - name: Install Rocq, OCaml and Wasm toolchain
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            bash ca-certificates curl git make python3 coq libcoq-stdlib ocaml \
+            ocaml-findlib libzarith-ocaml-dev js-of-ocaml binaryen
+          rocq c -v
+          wasm_of_ocaml --version
+          wasm-opt --version
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Compile and test the Rocq editor
+        run: bash web/build.sh
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

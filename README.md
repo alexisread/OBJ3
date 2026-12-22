@@ -37,8 +37,8 @@ Notes on the port:
 
 ## Live editor
 
-`web/` holds a browser editor with live output, built on the Lean 4 port in
-`lean/`. Run `web/build.sh serve`; see `web/README.md`.
+`web/` holds a browser editor with live output, built on the Rocq port in
+`rocq/`. Run `web/build.sh serve`; see `web/README.md`.
 
 ## Rocq port
 
