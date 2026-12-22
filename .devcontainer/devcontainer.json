@@ -1,0 +1,15 @@
+{
+  "name": "Rocq 9.1",
+  "image": "ghcr.io/rocq-prover/rocq-platform_ide:2026.01",
+  "remoteUser": "rocq",
+  "updateRemoteUserUID": false,
+  "customizations": {
+    "vscode": {
+      "extensions": ["rocq-prover.vsrocq@2.3.4"],
+      "settings": {
+        "vsrocq.path": "/home/rocq/.opam/4.14.2+flambda/bin/vsrocqtop"
+      }
+    }
+  },
+  "postCreateCommand": "opam exec -- make"
+}

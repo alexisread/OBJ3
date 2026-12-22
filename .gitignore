@@ -16,3 +16,20 @@ web/dist/
 web/editor/node_modules/
 /out/
 __pycache__/
+
+# Rocq
+*.vo
+*.vok
+*.vos
+*.glob
+*.aux
+.lia.cache
+.nia.cache
+.Makefile.rocq.d
+Makefile.rocq
+Makefile.rocq.conf
+extracted/grader.ml
+extracted/grader.mli
+extracted/grader
+extracted/*.cmi
+extracted/*.cmo
